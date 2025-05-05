@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="LoopEngine">
+      <UniqueIdentifier>{804faeef-3bb0-43df-971b-7808ce75f4c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="LoopEngine\GO">
+      <UniqueIdentifier>{e27ec156-e734-435a-b91f-441433f90db5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\CollisionAnalysis.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\Engine.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\Global.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\Logger.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\RessourceManager.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\ServiceLocator.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\TimerCallback.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\Visitor.cpp">
+      <Filter>LoopEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GO.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GO3DModel.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GO3Drenderer.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOAnimated.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOBackground.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOButton.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOCamera3D.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOCharacterController.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOComposite.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOParticleEmitter.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOProjectile.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOSimpleTexture.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOText.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOTextCounter.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GOTile.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\LoopEngine\BaseObject.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\CollisionAnalysis.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\Engine.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\Global.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\Logger.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\RessourceManager.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\ServiceLocator.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\TimerCallback.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\Visitor.h">
+      <Filter>LoopEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GO.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GO3DModel.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GO3Drenderer.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOAnimated.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOBackground.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOButton.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOCamera3D.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOCharacterController.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOComposite.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOParticleEmitter.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOProjectile.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOSimpleTexture.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOText.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOTextCounter.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GOTile.h">
+      <Filter>LoopEngine\GO</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
