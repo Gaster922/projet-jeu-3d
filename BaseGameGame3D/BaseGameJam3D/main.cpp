@@ -1,5 +1,9 @@
 #include <iostream>
 #include <memory>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <filesystem>
 
 #include "raylib.h"
 #include "raymath.h"
@@ -7,24 +11,105 @@
 #include "LoopEngine/Global.h"
 #include "LoopEngine/GameObject/GOComposite.h"
 #include "LoopEngine/GameObject/GO3DModel.h"
+#include "LoopEngine/GameObject/GOBackground.h"
+#include "LoopEngine/GameObject/GOButton.h"
+#include "LoopEngine/GameObject/GOText.h"
 
 using namespace std;
+
+namespace fs = std::filesystem;
+
+//permet de load les fichier lvl
+vector<string> GetLevelFiles() {
+    vector<string> levelFiles;
+    string levelPath = "../level";
+
+    if (fs::exists(levelPath) && fs::is_directory(levelPath)) {
+        for (const auto& entry : fs::directory_iterator(levelPath)) {
+            if (entry.path().extension() == ".lvl") {
+                levelFiles.push_back(entry.path().filename().string());
+            }
+        }
+    }
+
+    // Sort alphabetically
+    std::sort(levelFiles.begin(), levelFiles.end());
+
+    // Limit to first 4
+    if (levelFiles.size() > 4) {
+        levelFiles.resize(4);
+    }
+
+    return levelFiles;
+}
+
 int main()
 {
-    shared_ptr<LE::Engine> engine = InitLoopEngine3D(1000, 1000, "Exercice animation", 60, "TestScene");
-    auto root = engine->FindScene("TestScene");
+    shared_ptr<LE::Engine> engine = InitLoopEngine3D(1000, 1000, "Game Jam 3D 2025", 60);
+    //auto root = engine->FindScene("TestScene");
 
-    //Demo ressources par default.
-    const string modelBridgePath = "3D/bridge.obj"s;
-    const string texelCheckerPath = "resources/texel_checker.png"s;
-    const string diffuseBridgePath = "3D/bridge_diffuse.png"s;
-    auto bridge = root->AddNew<LE::GO3DModel>("INCORRECTE", "INCORRECTE");
-    bridge->SetPosition3D({ 0.f,0.f,0.f });
-    bridge->SetScale({ 0.5f,0.5f,0.5f });
+    auto menuRoot = make_shared<LE::GOComposite>("MenuScene");
+    auto levelSelectRoot = make_shared<LE::GOComposite>("LevelSelectScene");
+    auto gameplayRoot = make_shared<LE::GOComposite>("GameplayScene");
+    auto gameOverRoot = make_shared<LE::GOComposite>("GameOverScene"); 
 
-    engine->SetLoadingCallback([&]
+    engine->RegisterScene(menuRoot);
+    engine->RegisterScene(levelSelectRoot);
+    engine->RegisterScene(gameplayRoot);
+    engine->RegisterScene(gameOverRoot);
+
+    // ====== MENU SCENE ======
+
+    menuRoot->AddNew<LE::GOBackground>("res/menu_background.png", "MenuBackground");
+
+    menuRoot->AddNew<LE::GOText>(350, 200, "VOTRE TITRE", 48)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(420, 250, "Game jam 3D 2025", 24)->SetColor(WHITE);
+
+
+    menuRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Choisir niveau", [engine]() {
+        engine->SwitchScene("LevelSelectScene");
+        }, "SelectLevelButton");
+
+    menuRoot->AddNew<LE::GOButton>(400, 480, 200, 50, "Quitter", []() {
+        CloseWindow();
+        }, "QuitButton");
+
+    menuRoot->AddNew<LE::GOText>(400, 640, "Par", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 680, "Face McFace", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 710, "Jo John", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 740, "Gee McGee", 20)->SetColor(WHITE);
+
+
+	// ====== LEVEL SELECT SCENE ======
+    
+	levelSelectRoot->AddNew<LE::GOBackground>("res/level_background.png", "LevelSelectBackground");
+	levelSelectRoot->AddNew<LE::GOText>(350, 200, "Choisir un niveau", 36)->SetColor(WHITE);
+
+    levelSelectRoot->AddNew<LE::GOButton>(400, 800, 200, 50, "Retour", [engine]() {
+        engine->SwitchScene("MenuScene");
+        }, "ReturnToMenuButton");
+
+
+    engine->SetLoadingCallback([engine, levelSelectRoot]
         {
+            if (engine->GetCurrentActiveSceneName() == "LevelSelectScene") {
+                vector<string> levelFiles = GetLevelFiles();
 
+                
+                if (levelFiles.empty()) {
+                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
+                }
+                else {
+                    int yPos = 400;
+                    for (size_t i = 0; i < levelFiles.size(); i++) {
+                        string levelName = levelFiles[i].substr(0, levelFiles[i].find_last_of('.'));
+                        levelSelectRoot->AddNew<LE::GOButton>(400, yPos, 200, 50, levelName, [engine, levelName]() {
+                            engine->SwitchScene("GameplayScene");
+                            }, "LevelButton_" + levelName);
+                        yPos += 80;
+                    }
+                }
+            }
         }
     );
 
@@ -48,6 +133,6 @@ int main()
     if (engine)
     {
         engine->SetClearColor(ORANGE);
-        engine->StartGame("TestScene");
+        engine->StartGame("MenuScene");
     }
 }

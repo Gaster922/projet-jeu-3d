@@ -1,10 +1,12 @@
+WARNING - GOBackground.cpp:17 GOBackground nomme MenuBackground a un nom vers un fichier qui n'existe pas.
+WARNING - GOBackground.cpp:17 GOBackground nomme LevelSelectBackground a un nom vers un fichier qui n'existe pas.
 ERROR - RessourceManager.h:57 Could not find ressource in the following paths: 
-INCORRECTE
-C:\Users\2137744\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\res\INCORRECTE
-C:\Users\2137744\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\..\common\INCORRECTE
+res/menu_background.png
+C:\Users\Crage\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\res\res/menu_background.png
+C:\Users\Crage\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\..\common\res/menu_background.png
 ERROR - RessourceManager.h:58 Returning default ressource...
 ERROR - RessourceManager.h:57 Could not find ressource in the following paths: 
-INCORRECTE
-C:\Users\2137744\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\res\INCORRECTE
-C:\Users\2137744\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\..\common\INCORRECTE
+res/level_background.png
+C:\Users\Crage\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\res\res/level_background.png
+C:\Users\Crage\Desktop\C63-TPF-GameJam3D\BaseGameGame3D\BaseGameJam3D\..\common\res/level_background.png
 ERROR - RessourceManager.h:58 Returning default ressource...

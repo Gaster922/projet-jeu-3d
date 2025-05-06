@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Crage\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\Crage\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\Crage\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp",
+              "RelativeDocumentMoniker": "BaseGameJam3D\\main.cpp",
+              "ToolTip": "C:\\Users\\Crage\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp",
+              "RelativeToolTip": "BaseGameJam3D\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-05-05T18:07:51.946Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
