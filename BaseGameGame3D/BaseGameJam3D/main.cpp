@@ -14,6 +14,7 @@
 #include "LoopEngine/GameObject/GOBackground.h"
 #include "LoopEngine/GameObject/GOButton.h"
 #include "LoopEngine/GameObject/GOText.h"
+#include "LoopEngine/GameObject/GO3DRenderer.h"
 
 using namespace std;
 
@@ -50,7 +51,7 @@ int main()
 
     auto menuRoot = make_shared<LE::GOComposite>("MenuScene");
     auto levelSelectRoot = make_shared<LE::GOComposite>("LevelSelectScene");
-    auto gameplayRoot = make_shared<LE::GOComposite>("GameplayScene");
+    auto gameplayRoot = make_shared<LE::GOComposite>("GamePlayScene");
     auto gameOverRoot = make_shared<LE::GOComposite>("GameOverScene"); 
 
     engine->RegisterScene(menuRoot);
@@ -90,12 +91,51 @@ int main()
         }, "ReturnToMenuButton");
 
 
-    engine->SetLoadingCallback([engine, levelSelectRoot]
+    // ====== GAME SCENE ======
+
+	/*gameplayRoot->AddNew<LE::GOBackground>("res/game_background.png", "GameBackground");
+
+	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
+
+    auto root = engine->FindScene("GamePlayScene");
+
+   /* if (engine->GetCurrentActiveSceneName() == "GamePlayScene") {
+
+        engine->SetActiveCamera(gameplayRoot->AddNew<LE::GOCamera3D>());
+        gameplayRoot->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
+            DrawGrid(10, 1.f);
+            DrawCoordinateSystem(LE::Zero3, 10.f);
+            });
+    }*/
+
+
+    const string modelBridgePath = "3D/bridge.obj"s;
+    const string texelCheckerPath = "resources/texel_checker.png"s;
+    const string diffuseBridgePath = "3D/bridge_diffuse.png"s;
+    auto bridge = root->AddNew<LE::GO3DModel>("INCORRECTE", "INCORRECTE");
+    bridge->SetPosition3D({ 0.f,0.f,0.f });
+    bridge->SetScale({ 0.5f,0.5f,0.5f });
+
+
+    // ====== GAME OVER SCENE ======
+
+	gameOverRoot->AddNew<LE::GOBackground>("res/game_over_background.png", "GameOverBackground");
+
+	gameOverRoot->AddNew<LE::GOText>(350, 200, "GAME OVER", 48)->SetColor(WHITE);
+	gameOverRoot->AddNew<LE::GOText>(350, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
+    gameOverRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Recommencer", [engine]() {
+		engine->SwitchScene("MenuScene");
+
+		}, "ReturnToMenuButton");
+
+
+
+    engine->SetLoadingCallback([engine, levelSelectRoot, gameplayRoot]
         {
             if (engine->GetCurrentActiveSceneName() == "LevelSelectScene") {
                 vector<string> levelFiles = GetLevelFiles();
 
-                
+
                 if (levelFiles.empty()) {
                     levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
                 }
@@ -104,24 +144,27 @@ int main()
                     for (size_t i = 0; i < levelFiles.size(); i++) {
                         string levelName = levelFiles[i].substr(0, levelFiles[i].find_last_of('.'));
                         levelSelectRoot->AddNew<LE::GOButton>(400, yPos, 200, 50, levelName, [engine, levelName]() {
-                            engine->SwitchScene("GameplayScene");
+                            engine->SwitchScene("GamePlayScene");
                             }, "LevelButton_" + levelName);
                         yPos += 80;
                     }
                 }
             }
-        }
-    );
+			 
+        
+    });
 
     engine->SetDraw3DCallback(
         [&]
         {
+            
         }
     );
 
     engine->SetLateUpdateCallback(
         [&]
         {
+          
         }
     );
 
@@ -133,6 +176,6 @@ int main()
     if (engine)
     {
         engine->SetClearColor(ORANGE);
-        engine->StartGame("MenuScene");
+        engine->StartGame("GameOverScene");
     }
 }
