@@ -151,6 +151,7 @@
     <ClCompile Include="..\LoopEngine\ServiceLocator.cpp" />
     <ClCompile Include="..\LoopEngine\TimerCallback.cpp" />
     <ClCompile Include="..\LoopEngine\Visitor.cpp" />
+    <ClCompile Include="GOGameDirector.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -178,6 +179,7 @@
     <ClInclude Include="..\LoopEngine\ServiceLocator.h" />
     <ClInclude Include="..\LoopEngine\TimerCallback.h" />
     <ClInclude Include="..\LoopEngine\Visitor.h" />
+    <ClInclude Include="GOGameDirector.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
