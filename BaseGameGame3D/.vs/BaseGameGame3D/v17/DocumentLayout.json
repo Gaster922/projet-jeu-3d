@@ -3,24 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\RessourceManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\RessourceManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOButton.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\GameObject\\GOButton.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\GameObject\\GOComposite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\Engine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\Engine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:BaseGameJam3D\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOCamera3D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -29,6 +17,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\GameObject\\GOComposite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\GameObject\\GOComposite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\RessourceManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\RessourceManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOButton.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{F4D91805-663A-4449-A609-74801E3E573F}|BaseGameJam3D\\BaseGameJam3D.vcxproj|solutionrelative:LoopEngine\\GameObject\\GOButton.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,11 +38,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 7,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "RessourceManager.cpp",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\RessourceManager.cpp",
               "RelativeDocumentMoniker": "LoopEngine\\RessourceManager.cpp",
@@ -54,12 +58,8 @@
               "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "GOButton.cpp",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOButton.cpp",
               "RelativeDocumentMoniker": "LoopEngine\\GameObject\\GOButton.cpp",
@@ -67,70 +67,69 @@
               "RelativeToolTip": "LoopEngine\\GameObject\\GOButton.cpp",
               "ViewState": "AQIAABIAAAAAAAAAAAAIwCUAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-05-09T15:57:57.338Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-09T15:57:57.338Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "GOComposite.cpp",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.cpp",
               "RelativeDocumentMoniker": "LoopEngine\\GameObject\\GOComposite.cpp",
               "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.cpp",
               "RelativeToolTip": "LoopEngine\\GameObject\\GOComposite.cpp",
-              "ViewState": "AQIAAGQAAAAAAAAAAAAIwHcAAAAAAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABoAAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-05-09T15:57:54.938Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "Engine.cpp",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\Engine.cpp",
               "RelativeDocumentMoniker": "LoopEngine\\Engine.cpp",
               "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\Engine.cpp",
               "RelativeToolTip": "LoopEngine\\Engine.cpp",
-              "ViewState": "AQIAAFYAAAAAAAAAAAAIwGkAAAAAAAAA",
+              "ViewState": "AQIAADAAAAAAAAAAAAAYwEoAAAAYAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-05-09T15:57:54.005Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "GOComposite.h",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.h",
               "RelativeDocumentMoniker": "LoopEngine\\GameObject\\GOComposite.h",
               "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOComposite.h",
               "RelativeToolTip": "LoopEngine\\GameObject\\GOComposite.h",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAARAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAASAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-05-09T15:56:53.849Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "GOCamera3D.h",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOCamera3D.h",
               "RelativeDocumentMoniker": "LoopEngine\\GameObject\\GOCamera3D.h",
               "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\LoopEngine\\GameObject\\GOCamera3D.h",
               "RelativeToolTip": "LoopEngine\\GameObject\\GOCamera3D.h",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAArAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAmAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-05-09T15:56:48.319Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp",
               "RelativeDocumentMoniker": "BaseGameJam3D\\main.cpp",
-              "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp",
-              "RelativeToolTip": "BaseGameJam3D\\main.cpp",
-              "ViewState": "AQIAADwAAAAAAAAAAAAAABAAAAAvAAAA",
+              "ToolTip": "C:\\Users\\2137744\\Desktop\\C63-TPF-GameJam3D\\BaseGameGame3D\\BaseGameJam3D\\main.cpp*",
+              "RelativeToolTip": "BaseGameJam3D\\main.cpp*",
+              "ViewState": "AQIAAFcAAAAAAAAAAAAAAGUAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-05-05T18:07:51.946Z",
               "EditorCaption": ""

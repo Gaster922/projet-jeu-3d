@@ -15,6 +15,7 @@
 #include "LoopEngine/GameObject/GOButton.h"
 #include "LoopEngine/GameObject/GOText.h"
 #include "LoopEngine/GameObject/GO3DRenderer.h"
+#include "LoopEngine/GameObject/GOCamera3D.h"
 
 using namespace std;
 
@@ -99,14 +100,20 @@ int main()
 
     auto root = engine->FindScene("GamePlayScene");
 
-   /* if (engine->GetCurrentActiveSceneName() == "GamePlayScene") {
 
-        engine->SetActiveCamera(gameplayRoot->AddNew<LE::GOCamera3D>());
-        gameplayRoot->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
-            DrawGrid(10, 1.f);
-            DrawCoordinateSystem(LE::Zero3, 10.f);
-            });
-    }*/
+    std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
+
+
+
+    engine->SetActiveCamera(cam);
+
+
+
+    root->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
+        DrawGrid(10, 1.f);
+        DrawCoordinateSystem(LE::Zero3, 10.f);
+        });
+    
 
 
     const string modelBridgePath = "3D/bridge.obj"s;
