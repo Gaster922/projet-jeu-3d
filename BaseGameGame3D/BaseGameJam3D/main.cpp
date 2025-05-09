@@ -116,12 +116,19 @@ int main()
     
 
 
-    const string modelBridgePath = "3D/bridge.obj"s;
+    /*const string modelBridgePath = "3D/bridge.obj"s;
     const string texelCheckerPath = "resources/texel_checker.png"s;
     const string diffuseBridgePath = "3D/bridge_diffuse.png"s;
     auto bridge = root->AddNew<LE::GO3DModel>("INCORRECTE", "INCORRECTE");
     bridge->SetPosition3D({ 0.f,0.f,0.f });
-    bridge->SetScale({ 0.5f,0.5f,0.5f });
+    bridge->SetScale({ 0.5f,0.5f,0.5f });*/
+
+    const string modelChimpanzePath = "3D/Mesh_Chimpanzee.obj"s;
+    const string textureChimpanzePath = "3D/Tex_Chimpanzee.png"s;
+    auto player = root->AddNew<LE::GO3DModel>(modelChimpanzePath, textureChimpanzePath);
+    player->SetPosition3D({ 0.f, 0.5f, 0.f });
+    player->SetScale({ 1.0f, 1.0f, 1.0f });
+    player->SetName("Player");
 
 
     // ====== GAME OVER SCENE ======
@@ -144,7 +151,7 @@ int main()
 
 
                 if (levelFiles.empty()) {
-                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
+                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau prï¿½sent.", 32)->SetColor(WHITE);
                 }
                 else {
                     int yPos = 400;
