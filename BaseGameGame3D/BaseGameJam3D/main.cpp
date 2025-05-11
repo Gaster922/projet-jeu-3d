@@ -16,6 +16,7 @@
 #include "LoopEngine/GameObject/GOText.h"
 #include "LoopEngine/GameObject/GO3DRenderer.h"
 #include "LoopEngine/GameObject/GOCamera3D.h"
+#include "GOGameDirector.h"
 
 using namespace std;
 
@@ -76,9 +77,9 @@ int main()
         CloseWindow();
         }, "QuitButton");
 
-    menuRoot->AddNew<LE::GOText>(400, 640, "Par", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 680, "Face McFace", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 710, "Jo John", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 640, "Par :", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 680, "Arslan", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 710, "Nathan Sunol-Leroux", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(400, 740, "Gee McGee", 20)->SetColor(WHITE);
 
 
@@ -100,7 +101,7 @@ int main()
 
     auto root = engine->FindScene("GamePlayScene");
 
-
+	auto gameDirector = root->AddNew<LE::GOGameDirector>();
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
 
 
@@ -130,6 +131,15 @@ int main()
     player->SetScale({ 1.0f, 1.0f, 1.0f });
     player->SetName("Player");
 
+    const string modelPatrouilleurPath = "3D/plane.obj"s;     // path à changer
+    const string texturePatrouilleurPath = "3D/plane_diffuse.png"s;    // path à changer
+    auto patrouilleur = root->AddNew<LE::GO3DModel>(modelPatrouilleurPath, texturePatrouilleurPath);
+    patrouilleur->SetPosition3D({ 0.f, 0.5f, 0.f });
+    patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
+    patrouilleur->SetName("Patrouilleur");
+    
+	gameDirector->SetPlayer(player);
+	gameDirector->AddEnemy(patrouilleur);
 
     // ====== GAME OVER SCENE ======
 
