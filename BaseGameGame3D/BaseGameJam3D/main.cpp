@@ -134,15 +134,15 @@ int main()
     player->SetScale({ 1.0f, 1.0f, 1.0f });
     player->SetName("Player");
 
-    const string modelPatrouilleurPath = "3D/plane.obj"s;     // path à changer
-    const string texturePatrouilleurPath = "3D/plane_diffuse.png"s;    // path à changer
-    auto patrouilleur = root->AddNew<LE::GO3DModel>(modelPatrouilleurPath, texturePatrouilleurPath);
-    patrouilleur->SetPosition3D({ 0.f, 0.5f, 0.f });
-    patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
-    patrouilleur->SetName("Patrouilleur");
+    //const string modelPatrouilleurPath = "3D/plane.obj"s;     // path à changer
+    //const string texturePatrouilleurPath = "3D/plane_diffuse.png"s;    // path à changer
+    //auto patrouilleur = root->AddNew<LE::GO3DModel>(modelPatrouilleurPath, texturePatrouilleurPath);
+    //patrouilleur->SetPosition3D({ 0.f, 0.5f, 0.f });
+    //patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
+    //patrouilleur->SetName("Patrouilleur");
     
 	gameDirector->SetPlayer(player);
-	gameDirector->AddEnemy(patrouilleur);
+	//gameDirector->AddEnemy(patrouilleur);
 
 
     // ====== GAME OVER SCENE ======
