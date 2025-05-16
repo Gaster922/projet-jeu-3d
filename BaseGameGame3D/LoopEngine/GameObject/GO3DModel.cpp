@@ -70,6 +70,11 @@ Vector3 LE::GO3DModel::GetScale() const
 	return _Scale;
 }
 
+void LE::GO3DModel::SetColor(Color color)
+{
+	_Color = color;
+}
+
 void LE::GO3DModel::Load()
 {
 	if (!_ModelPath.empty())

@@ -96,6 +96,18 @@
     <ClCompile Include="GOGameDirector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GOPlancher.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOCaseDepart.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOCaseArrivee.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOMur.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\LoopEngine\BaseObject.h">
@@ -171,6 +183,18 @@
       <Filter>LoopEngine\GO</Filter>
     </ClInclude>
     <ClInclude Include="GOGameDirector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOPlancher.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOCaseDepart.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOCaseArrivee.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOMur.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
