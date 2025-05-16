@@ -5,7 +5,7 @@
 #include "LoopEngine/GameObject/GO3Drenderer.h"
 
 LE::GO3DRenderer::GO3DRenderer(const string& InObjectName, std::function<void(GO3DRenderer& self)> InRenderingFunction)
-	:GOComposite(InObjectName)
+	:GO3DBase(InObjectName)
 	,_RenderingCallback(InRenderingFunction)
 {
 }
