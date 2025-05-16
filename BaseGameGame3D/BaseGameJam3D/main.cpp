@@ -102,7 +102,7 @@ int main()
 
     auto root = engine->FindScene("GamePlayScene");
     auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
-    map->Load();
+    //map->Load();
 
 	auto gameDirector = root->AddNew<LE::GOGameDirector>();
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();

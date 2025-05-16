@@ -3,7 +3,7 @@
 #include "LoopEngine/Global.h"
 #include <fstream>
 #include <algorithm>
-
+#include "LoopEngine/Engine.h"
 using namespace LE;
 
 GOMap::GOMap(const std::string& InMapFileName, const std::string& InLevelName)
@@ -145,6 +145,7 @@ void GOMap::CreateFloorTile(int x, int z)
     floor->SetPosition3D(GridToWorldPosition(x, z));
     floor->SetScale({ 1.0f, 1.0f, 1.0f });
     floor->SetName("Floor_" + std::to_string(x) + "_" + std::to_string(z));
+
 }
 
 void GOMap::CreateWallTile(int x, int z)
