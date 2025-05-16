@@ -17,6 +17,7 @@
 #include "LoopEngine/GameObject/GO3DRenderer.h"
 #include "LoopEngine/GameObject/GOCamera3D.h"
 #include "GOGameDirector.h"
+#include "GOMap.h"
 
 using namespace std;
 
@@ -100,6 +101,8 @@ int main()
 	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
     auto root = engine->FindScene("GamePlayScene");
+    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
+    //map->Load();
 
 	auto gameDirector = root->AddNew<LE::GOGameDirector>();
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();

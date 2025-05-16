@@ -25,6 +25,7 @@ LE::GO3DModel::~GO3DModel()
 }
 
 void LE::GO3DModel::Load()
+
 {
 	if (!_ModelPath.empty())
 	{

@@ -96,6 +96,9 @@
     <ClCompile Include="GOGameDirector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GOMAP.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\LoopEngine\BaseObject.h">
@@ -171,6 +174,9 @@
       <Filter>LoopEngine\GO</Filter>
     </ClInclude>
     <ClInclude Include="GOGameDirector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOMAP.H">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
