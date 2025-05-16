@@ -77,13 +77,15 @@ void LE::Engine::StartGame(const std::string& InStartSceneName)
 				std::vector<std::shared_ptr<GameObject>> allGo = collector.GetCollection();
 				for (int i = 0; i < allGo.size(); ++i)
 				{
-					for (int j = i + 1; j < allGo.size(); ++j)
+					if (allGo[i]->GetCollisionMask() != 0)
 					{
-						allGo[i]->CheckCollision(allGo[j], true);
-						allGo[j]->CheckCollision(allGo[i], true);
+						for (int j = i + 1; j < allGo.size(); ++j)
+						{
+							allGo[i]->CheckCollision(allGo[j], true);
+							allGo[j]->CheckCollision(allGo[i], true);
+						}
 					}
 				}
-
 				scenePtr->PreUpdate();
 				if (_ActiveCamera != nullptr)
 				{

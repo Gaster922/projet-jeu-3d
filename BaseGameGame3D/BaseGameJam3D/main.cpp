@@ -109,7 +109,7 @@ int main()
 
 
 
-    engine->SetActiveCamera(cam);
+    
 
 
 
@@ -143,6 +143,7 @@ int main()
     
 	gameDirector->SetPlayer(player);
 	gameDirector->AddEnemy(patrouilleur);
+
 
     // ====== GAME OVER SCENE ======
 
@@ -191,7 +192,10 @@ int main()
     engine->SetLateUpdateCallback(
         [&]
         {
-          
+            if (engine->GetCurrentActiveSceneName() == "GamePlayScene")
+            {
+                engine->SetActiveCamera(cam);
+            }
         }
     );
 

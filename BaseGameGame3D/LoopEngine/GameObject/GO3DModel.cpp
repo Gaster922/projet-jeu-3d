@@ -5,14 +5,14 @@
 #include "LoopEngine/GameObject/GO3DModel.h"
 
 LE::GO3DModel::GO3DModel(const string& InModelPath, const string& InDiffusePath)
-	:GOComposite(InModelPath)
+	:GO3DBase(InModelPath)
 	,_ModelPath(InModelPath)
 {
 	_texturePaths[MATERIAL_MAP_DIFFUSE] = InDiffusePath;
 }
 
 LE::GO3DModel::GO3DModel(const string& InModelPath, const string IntexturePaths[kMaterialChannel])
-	:GOComposite(InModelPath)
+	:GO3DBase(InModelPath)
 {
 	for (int i = 0; i < kMaterialChannel; ++i)
 	{
@@ -24,58 +24,12 @@ LE::GO3DModel::~GO3DModel()
 {
 }
 
-void LE::GO3DModel::SetPosition3D(const Vector3& InPosition)
-{
-	SetPosition({ InPosition.x, InPosition.y });
-	_z = InPosition.z;
-}
-
-Vector3 LE::GO3DModel::GetPosition3D() const
-{
-	return LE::FormV3(GetPosition(), _z);
-}
-
-Vector3 LE::GO3DModel::GetWorldPosition3D() const
-{
-	return LE::FormV3(GetWorldPosition(), _z);
-}
-
-void LE::GO3DModel::SetRotationAxis(const Vector3& InRotationAxis)
-{
-	_RotationAxis = InRotationAxis;
-}
-
-Vector3 LE::GO3DModel::GetRotationAxis() const
-{
-	return _RotationAxis;
-}
-
-void LE::GO3DModel::SetRotationAngle(float InRotationInDegree)
-{
-	_Rotation = InRotationInDegree;
-}
-
-float LE::GO3DModel::GetRotationAngle() const
-{
-	return _Rotation;
-}
-
-void LE::GO3DModel::SetScale(const Vector3& InScale)
-{
-	_Scale = InScale;
-}
-
-Vector3 LE::GO3DModel::GetScale() const
-{
-	return _Scale;
-}
-
 void LE::GO3DModel::Load()
 
 {
 	if (!_ModelPath.empty())
 	{
-		_Model = LE::LoadModel(_ModelPath,false);
+		_Model = LE::LoadModel(_ModelPath,true);
 		for (int i = 0; i < kMaterialChannel; ++i)
 		{
 			if (!_texturePaths[i].empty())
