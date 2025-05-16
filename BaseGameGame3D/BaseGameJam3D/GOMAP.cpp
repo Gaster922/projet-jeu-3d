@@ -48,7 +48,6 @@ void GOMap::LoadLevelFromFile()
         line.erase(std::remove(line.begin(), line.end(), '\r'), line.end());
         if (line.empty()) continue;
 
-        // Vérification de la cohérence de la largeur
         if (!_levelData.empty() && line.size() != _levelData[0].size()) {
             LOG("Erreur : lignes de largeur incohérente dans le niveau (" + std::to_string(line.size()) + " au lieu de " + std::to_string(_levelData[0].size()) + ")", TLevel::eERROR);
             return;
@@ -95,10 +94,10 @@ void GOMap::LoadLevelFromFile()
 void GOMap::SetupModelPaths()
 {
 
-    _modelPaths['.'] = "../common/3D/plane.obj"s;
-    _texturePaths['.'] = "../common/3D/plane_diffuse.png"s;
-    _modelPaths['='] =  "../common/3D/plane.obj"s;
-    _texturePaths['='] =  "../common/3D/plane_diffuse.png"s;
+    _modelPaths['.'] = "../common/3D/floor.obj"s;
+    _texturePaths['.'] = "../common/3D/Tex_Floor_colormap.png"s;
+    _modelPaths['='] =  "../common/3D/wall.obj"s;
+    _texturePaths['='] =  "../common/3D/Tex_Wall.png"s;
 
     // Add error checking for file existence
     for (auto& [key, path] : _modelPaths) {
@@ -123,10 +122,11 @@ void GOMap::Create3DLevel()
         {
             char tile = _levelData[z][x];
 
-            // Affiche un sol à chaque case
-            CreateFloorTile(x, z);
+            if (tile == '.')
+            {
+                CreateFloorTile(x, z);
+            }
 
-            // Affiche un mur uniquement si caractère '='
             if (tile == '=')
             {
                 CreateWallTile(x, z);
@@ -136,6 +136,7 @@ void GOMap::Create3DLevel()
 
     LOG("Création des murs et sols terminée.", TLevel::eINFO);
 }
+
 
 
 void GOMap::CreateFloorTile(int x, int z)
@@ -171,7 +172,7 @@ void GOMap::CreateSpecialTile(int x, int z, char tileType)
     {
         pos.y += 0.25f;
     }
-    else // Ennemis
+    else 
     {
         pos.y += 0.5f;
     }
@@ -183,8 +184,6 @@ void GOMap::CreateSpecialTile(int x, int z, char tileType)
 
 Vector3 GOMap::GridToWorldPosition(int x, int z) const
 {
-    
-    
     float offsetX = -_width / 2.0f + 0.5f;
     float offsetZ = -_height / 2.0f + 0.5f;
 

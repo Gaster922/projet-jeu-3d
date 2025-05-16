@@ -129,10 +129,10 @@ int main()
 
     const string modelChimpanzePath = "3D/Mesh_Chimpanzee.obj"s;
     const string textureChimpanzePath = "3D/Tex_Chimpanzee.png"s;
-    auto player = root->AddNew<LE::GO3DModel>(modelChimpanzePath, textureChimpanzePath);
-    player->SetPosition3D({ 0.f, 0.5f, 0.f });
-    player->SetScale({ 1.0f, 1.0f, 1.0f });
-    player->SetName("Player");
+    //auto player = root->AddNew<LE::GO3DModel>(modelChimpanzePath, textureChimpanzePath);
+    //player->SetPosition3D({ 0.f, 0.5f, 0.f });
+    //player->SetScale({ 1.0f, 1.0f, 1.0f });
+    //player->SetName("Player");
 
     //const string modelPatrouilleurPath = "3D/plane.obj"s;     // path à changer
     //const string texturePatrouilleurPath = "3D/plane_diffuse.png"s;    // path à changer
@@ -141,7 +141,7 @@ int main()
     //patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
     //patrouilleur->SetName("Patrouilleur");
     
-	gameDirector->SetPlayer(player);
+	//gameDirector->SetPlayer(player);
 	//gameDirector->AddEnemy(patrouilleur);
 
 
