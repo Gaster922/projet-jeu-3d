@@ -71,6 +71,7 @@ Vector3 LE::GO3DModel::GetScale() const
 }
 
 void LE::GO3DModel::Load()
+
 {
 	if (!_ModelPath.empty())
 	{
