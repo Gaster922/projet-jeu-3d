@@ -96,6 +96,9 @@
     <ClCompile Include="GOGameDirector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\LoopEngine\GameObject\GO3DBase.cpp">
+      <Filter>LoopEngine\GO</Filter>
+    </ClCompile>
     <ClCompile Include="GOMAP.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -175,6 +178,12 @@
     </ClInclude>
     <ClInclude Include="GOGameDirector.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOPlayer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\LoopEngine\GameObject\GO3DBase.h">
+      <Filter>LoopEngine\GO</Filter>
     </ClInclude>
     <ClInclude Include="GOMAP.H">
       <Filter>Header Files</Filter>

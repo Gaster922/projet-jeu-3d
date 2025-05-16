@@ -131,6 +131,7 @@
     <ClCompile Include="..\LoopEngine\CollisionAnalysis.cpp" />
     <ClCompile Include="..\LoopEngine\Engine.cpp" />
     <ClCompile Include="..\LoopEngine\GameObject\GO.cpp" />
+    <ClCompile Include="..\LoopEngine\GameObject\GO3DBase.cpp" />
     <ClCompile Include="..\LoopEngine\GameObject\GO3DModel.cpp" />
     <ClCompile Include="..\LoopEngine\GameObject\GO3Drenderer.cpp" />
     <ClCompile Include="..\LoopEngine\GameObject\GOAnimated.cpp" />
@@ -160,6 +161,7 @@
     <ClInclude Include="..\LoopEngine\CollisionAnalysis.h" />
     <ClInclude Include="..\LoopEngine\Engine.h" />
     <ClInclude Include="..\LoopEngine\GameObject\GO.h" />
+    <ClInclude Include="..\LoopEngine\GameObject\GO3DBase.h" />
     <ClInclude Include="..\LoopEngine\GameObject\GO3DModel.h" />
     <ClInclude Include="..\LoopEngine\GameObject\GO3Drenderer.h" />
     <ClInclude Include="..\LoopEngine\GameObject\GOAnimated.h" />
@@ -182,6 +184,7 @@
     <ClInclude Include="..\LoopEngine\Visitor.h" />
     <ClInclude Include="GOGameDirector.h" />
     <ClInclude Include="GOMAP.H" />
+    <ClInclude Include="GOPlayer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
