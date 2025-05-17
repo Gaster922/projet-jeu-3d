@@ -152,8 +152,12 @@
     <ClCompile Include="..\LoopEngine\ServiceLocator.cpp" />
     <ClCompile Include="..\LoopEngine\TimerCallback.cpp" />
     <ClCompile Include="..\LoopEngine\Visitor.cpp" />
+    <ClCompile Include="GOCaseArrivee.cpp" />
+    <ClCompile Include="GOCaseDepart.cpp" />
     <ClCompile Include="GOGameDirector.cpp" />
     <ClCompile Include="GOMAP.cpp" />
+    <ClCompile Include="GOMur.cpp" />
+    <ClCompile Include="GOPlancher.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -182,8 +186,12 @@
     <ClInclude Include="..\LoopEngine\ServiceLocator.h" />
     <ClInclude Include="..\LoopEngine\TimerCallback.h" />
     <ClInclude Include="..\LoopEngine\Visitor.h" />
+    <ClInclude Include="GOCaseArrivee.h" />
+    <ClInclude Include="GOCaseDepart.h" />
     <ClInclude Include="GOGameDirector.h" />
     <ClInclude Include="GOMAP.H" />
+    <ClInclude Include="GOMur.h" />
+    <ClInclude Include="GOPlancher.h" />
     <ClInclude Include="GOPlayer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

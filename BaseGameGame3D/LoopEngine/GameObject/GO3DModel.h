@@ -36,6 +36,8 @@ namespace LE
 			GO3DModel(const string& InModelPath, const string IntexturePaths[kMaterialChannel]);
 			virtual ~GO3DModel();
 
+			void SetColor(Color color) { _Color = color; }
+
 			virtual void Load() override;
 			virtual void Unload() override;
 			virtual void Draw3D() override;
