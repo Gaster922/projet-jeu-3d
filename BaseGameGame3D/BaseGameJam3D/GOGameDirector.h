@@ -10,9 +10,8 @@ namespace LE
 	class GOGameDirector : public GameObject {
 		public :
 			enum class GameState {
-				MENU,
-				SELECT_LEVEL,
-				IN_GAME,
+				ENNEMI_TURN,
+				PLAYER_TURN,
 				GAME_OVER_WIN,
 				GAME_OVER_LOSE
 			};
@@ -36,7 +35,7 @@ namespace LE
 			void ProcessTurn();
 			void ResetGame();
 
-			GameState _CurrentState = GameState::MENU;
+			GameState _CurrentState;;
 
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;

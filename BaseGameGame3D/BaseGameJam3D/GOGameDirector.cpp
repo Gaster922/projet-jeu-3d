@@ -9,14 +9,14 @@ void LE::GOGameDirector::InitLevel(const string& levelName)
 {
 	_LevelName = levelName;
 	_CurrentTurn = 0;
-	_CurrentState = GameState::IN_GAME;
+	_CurrentState = GameState::PLAYER_TURN;
 	_Enemies.clear();
 	_MaxTurns = 100;
 }
 
 void LE::GOGameDirector::HandlePlayerInput()
 {
-	if (_CurrentState != GameState::IN_GAME) return;
+	if (_CurrentState != GameState::PLAYER_TURN) return;
 
 	if (IsKeyPressed(KEY_K))
 	{
@@ -49,8 +49,10 @@ void LE::GOGameDirector::EndTurn()
 
 void LE::GOGameDirector::PreUpdate()
 {
-	if (_CurrentState != GameState::IN_GAME) return;
+	if (_CurrentState != GameState::PLAYER_TURN) return;
+	CheckGameOverConditions();
 	HandlePlayerInput();
+	//EndTurn();
 }
 
 void LE::GOGameDirector::Draw2D()
@@ -60,17 +62,10 @@ void LE::GOGameDirector::Draw2D()
 
 void LE::GOGameDirector::LateUpdate()
 {
-	if (_CurrentState != GameState::IN_GAME) return;
-
-	//ExecuteEnemyLogic();
-	CheckGameOverConditions();
-	EndTurn();
 }
 
 void LE::GOGameDirector::CheckGameOverConditions()
 {
-	if (_CurrentState != GameState::IN_GAME) return;
-
 	if (_CurrentTurn >= _MaxTurns)
 	{
 		_CurrentState = GameState::GAME_OVER_LOSE;

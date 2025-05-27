@@ -154,10 +154,17 @@
     <ClCompile Include="..\LoopEngine\Visitor.cpp" />
     <ClCompile Include="GOCaseArrivee.cpp" />
     <ClCompile Include="GOCaseDepart.cpp" />
+    <ClCompile Include="GOCourseur.cpp" />
+    <ClCompile Include="GOEclaireur.cpp" />
+    <ClCompile Include="GOEnnemi.cpp" />
     <ClCompile Include="GOGameDirector.cpp" />
     <ClCompile Include="GOMAP.cpp" />
     <ClCompile Include="GOMur.cpp" />
+    <ClCompile Include="GOPatrouilleur.cpp" />
     <ClCompile Include="GOPlancher.cpp" />
+    <ClCompile Include="GOPlayer.cpp" />
+    <ClCompile Include="GOTourette.cpp" />
+    <ClCompile Include="GOZombie.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -188,11 +195,17 @@
     <ClInclude Include="..\LoopEngine\Visitor.h" />
     <ClInclude Include="GOCaseArrivee.h" />
     <ClInclude Include="GOCaseDepart.h" />
+    <ClInclude Include="GOCourseur.h" />
+    <ClInclude Include="GOEclaireur.h" />
+    <ClInclude Include="GOEnnemi.h" />
     <ClInclude Include="GOGameDirector.h" />
-    <ClInclude Include="GOMAP.H" />
+    <ClInclude Include="GOMAP.h" />
     <ClInclude Include="GOMur.h" />
+    <ClInclude Include="GOPatrouilleur.h" />
     <ClInclude Include="GOPlancher.h" />
     <ClInclude Include="GOPlayer.h" />
+    <ClInclude Include="GOTourette.h" />
+    <ClInclude Include="GOZombie.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

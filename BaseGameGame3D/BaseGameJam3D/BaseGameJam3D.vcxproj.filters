@@ -114,6 +114,27 @@
     <ClCompile Include="GOPlancher.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GOEnnemi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOZombie.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOPatrouilleur.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOPlayer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOCourseur.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOEclaireur.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOTourette.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\LoopEngine\BaseObject.h">
@@ -197,7 +218,7 @@
     <ClInclude Include="..\LoopEngine\GameObject\GO3DBase.h">
       <Filter>LoopEngine\GO</Filter>
     </ClInclude>
-    <ClInclude Include="GOMAP.H">
+    <ClInclude Include="GOMAP.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GOCaseArrivee.h">
@@ -210,6 +231,24 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GOPlancher.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOEnnemi.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOZombie.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOPatrouilleur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOCourseur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOEclaireur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOTourette.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

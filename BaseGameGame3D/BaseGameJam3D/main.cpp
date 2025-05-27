@@ -18,6 +18,13 @@
 #include "LoopEngine/GameObject/GOCamera3D.h"
 #include "GOGameDirector.h"
 #include "GOMap.h"
+#include "GOZombie.h"
+#include "GOPatrouilleur.h"
+#include "GOPlayer.h"
+#include "GOCourseur.h"
+#include "GOEclaireur.h"
+#include "GOTourette.h"
+#include "GOPlancher.h"
 
 using namespace std;
 
@@ -101,15 +108,33 @@ int main()
 	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
     auto root = engine->FindScene("GamePlayScene");
-    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
+    //auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1"); // ******* À REMETTRE ******* \\
     //map->Load();
 
-	auto gameDirector = root->AddNew<LE::GOGameDirector>();
+
+    // ACTEURS
+    auto player = root->AddNew<LE::GOPlayer>(Vector3{ 0.f, 0.f, 0.f });
+    auto patrouilleur = root->AddNew<LE::GOPatrouilleur>(Vector3{ 1.f, 0.f, 0.f });
+	auto zombie = root->AddNew<LE::GOZombie>(Vector3{ 2.f, 0.f, 0.f });
+	auto courseur = root->AddNew<LE::GOCourseur>(Vector3{ 3.f, 0.f, 0.f });
+	auto eclaireur = root->AddNew<LE::GOEclaireur>(Vector3{ 4.f, 0.f, 0.f });
+	auto tourette = root->AddNew<LE::GOTourette>(Vector3{ 5.f, 0.f, 0.f });
+
+    // PLANCER & MUR
+	auto plancher = root->AddNew<LE::GOPlancher>(Vector3{ 0.f, 0.f, 0.f });
+
+
+    // game director
+    auto gameDirector = root->AddNew<LE::GOGameDirector>();
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
+    gameDirector->SetPlayer(player);
+    gameDirector->AddEnemy(patrouilleur);
+	gameDirector->AddEnemy(zombie);
 
 
+	root->AddGameObject2D(gameDirector);
 
-    
+
 
 
 
@@ -126,23 +151,6 @@ int main()
     auto bridge = root->AddNew<LE::GO3DModel>("INCORRECTE", "INCORRECTE");
     bridge->SetPosition3D({ 0.f,0.f,0.f });
     bridge->SetScale({ 0.5f,0.5f,0.5f });*/
-
-    const string modelChimpanzePath = "3D/Mesh_Chimpanzee.obj"s;
-    const string textureChimpanzePath = "3D/Tex_Chimpanzee.png"s;
-    //auto player = root->AddNew<LE::GO3DModel>(modelChimpanzePath, textureChimpanzePath);
-    //player->SetPosition3D({ 0.f, 0.5f, 0.f });
-    //player->SetScale({ 1.0f, 1.0f, 1.0f });
-    //player->SetName("Player");
-
-    //const string modelPatrouilleurPath = "3D/plane.obj"s;     // path à changer
-    //const string texturePatrouilleurPath = "3D/plane_diffuse.png"s;    // path à changer
-    //auto patrouilleur = root->AddNew<LE::GO3DModel>(modelPatrouilleurPath, texturePatrouilleurPath);
-    //patrouilleur->SetPosition3D({ 0.f, 0.5f, 0.f });
-    //patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
-    //patrouilleur->SetName("Patrouilleur");
-    
-	//gameDirector->SetPlayer(player);
-	//gameDirector->AddEnemy(patrouilleur);
 
 
     // ====== GAME OVER SCENE ======
@@ -207,6 +215,6 @@ int main()
     if (engine)
     {
         engine->SetClearColor(ORANGE);
-        engine->StartGame("GameOverScene");
+        engine->StartGame("MenuScene");
     }
 }

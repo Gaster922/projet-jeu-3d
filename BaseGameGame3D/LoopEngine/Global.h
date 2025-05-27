@@ -18,7 +18,7 @@ std::shared_ptr<LE::Engine> InitLoopEngine3D(int InResolutionX = 800, int InReso
 template<typename T>
 T& GetService()
 {
-	//TODO: ajouter un test pour être certain que le service est dans la liste.
+	//TODO: ajouter un test pour ï¿½tre certain que le service est dans la liste.
 	std::shared_ptr<T> serv = service_locator.getService<T>();
 	assert(serv != nullptr);
 	return *serv;
