@@ -94,10 +94,10 @@ void GOMap::LoadLevelFromFile()
 void GOMap::SetupModelPaths()
 {
 
-    _modelPaths['.'] = "../common/3D/floor.obj"s;
-    _texturePaths['.'] = "../common/3D/Tex_Floor_colormap.png"s;
-    _modelPaths['='] =  "../common/3D/wall.obj"s;
-    _texturePaths['='] =  "../common/3D/Tex_Wall.png"s;
+    _modelPaths['.'] = "../common/3D/FloorTile.glb";
+    //_texturePaths['.'] = "../common/3D/Tex_Floor_colormap.png"s;
+    _modelPaths['='] =  "../common/3D/Wall.glb";
+    //_texturePaths['='] =  "../common/3D/Tex_Wall.png"s;
 
     // Add error checking for file existence
     for (auto& [key, path] : _modelPaths) {
@@ -105,11 +105,11 @@ void GOMap::SetupModelPaths()
             LOG("Error: Model file not found: " + path, TLevel::eERROR);
         }
     }
-    for (auto& [key, path] : _texturePaths) {
+    /*for (auto& [key, path] : _texturePaths) {
         if (!FileExists(path.c_str())) {
             LOG("Error: Texture file not found: " + path, TLevel::eERROR);
         }
-    }
+    }*/
 }
 
 void GOMap::Create3DLevel()
@@ -141,7 +141,7 @@ void GOMap::Create3DLevel()
 
 void GOMap::CreateFloorTile(int x, int z)
 {
-    auto floor = AddNew<GO3DModel>(_modelPaths['.'], _texturePaths['.']);
+    auto floor = AddNew<GO3DModel>(_modelPaths['.']);
     floor->Load();
     floor->SetPosition3D(GridToWorldPosition(x, z));
     floor->SetScale({ 1.0f, 1.0f, 1.0f });
@@ -151,7 +151,7 @@ void GOMap::CreateFloorTile(int x, int z)
 
 void GOMap::CreateWallTile(int x, int z)
 {
-    auto wall = AddNew<GO3DModel>(_modelPaths['='], _texturePaths['=']);
+    auto wall = AddNew<GO3DModel>(_modelPaths['=']);
     wall->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.5f; 

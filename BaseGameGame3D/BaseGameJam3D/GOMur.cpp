@@ -1,8 +1,9 @@
 #include "GOMur.h"
 
 LE::GOMur::GOMur(Vector3 position)
-	: GO3DModel("3D/wall.mtl", "3D/Tex_Wall.png")
+	: GO3DModel("3D/Wall.glb")
 {
 	SetPosition3D(position);
-	SetScale({ 1.f, 1.f, 1.f });
+	SetScale({ 100.f, 100.f, 100.f });
+	SetName("Mur");
 }

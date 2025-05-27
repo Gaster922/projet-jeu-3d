@@ -25,6 +25,7 @@
 #include "GOEclaireur.h"
 #include "GOTourette.h"
 #include "GOPlancher.h"
+#include "GOMur.h"
 
 using namespace std;
 
@@ -86,7 +87,7 @@ int main()
         }, "QuitButton");
 
     menuRoot->AddNew<LE::GOText>(400, 640, "Par :", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 680, "Arslan", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(400, 680, "Arslan Khaoua", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(400, 710, "Nathan Sunol-Leroux", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(400, 740, "Gee McGee", 20)->SetColor(WHITE);
 
@@ -108,8 +109,8 @@ int main()
 	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
     auto root = engine->FindScene("GamePlayScene");
-    //auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1"); // ******* À REMETTRE ******* \\
-    //map->Load();
+    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1"); // ******* À REMETTRE ******* \\
+    map->Load();
 
 
     // ACTEURS
@@ -119,9 +120,10 @@ int main()
 	auto courseur = root->AddNew<LE::GOCourseur>(Vector3{ 3.f, 0.f, 0.f });
 	auto eclaireur = root->AddNew<LE::GOEclaireur>(Vector3{ 4.f, 0.f, 0.f });
 	auto tourette = root->AddNew<LE::GOTourette>(Vector3{ 5.f, 0.f, 0.f });
+	auto mur = root->AddNew<LE::GOMur>(Vector3{ 8.f, 0.f, 0.f });   
+	auto plancher = root->AddNew<LE::GOPlancher>(Vector3{ 10.f, 0.f, 0.f }); 
 
-    // PLANCER & MUR
-	auto plancher = root->AddNew<LE::GOPlancher>(Vector3{ 0.f, 0.f, 0.f });
+
 
 
     // game director
@@ -130,7 +132,6 @@ int main()
     gameDirector->SetPlayer(player);
     gameDirector->AddEnemy(patrouilleur);
 	gameDirector->AddEnemy(zombie);
-
 
 	root->AddGameObject2D(gameDirector);
 
