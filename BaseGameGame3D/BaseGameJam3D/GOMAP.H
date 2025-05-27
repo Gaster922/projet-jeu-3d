@@ -43,11 +43,15 @@ namespace LE
 
     private:
         void LoadLevelFromFile();
-        void SetupModelPaths();
         void Create3DLevel();
         void CreateFloorTile(int x, int z);
         void CreateWallTile(int x, int z);
-        void CreateSpecialTile(int x, int z, char tileType);
+		void CreateStartTile(int x, int z);
+		void CreateExitTile(int x, int z);
+        void CreateCourseurTile(int x, int z);    
+        void CreatePatrouilleurTile(int x, int z); 
+        void CreateEclaireurTile(int x, int z);    
+        void CreateTouretteTile(int x, int z);     
         Vector3 GridToWorldPosition(int x, int z) const;
     };
 }
