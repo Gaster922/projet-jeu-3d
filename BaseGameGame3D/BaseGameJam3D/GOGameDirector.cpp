@@ -3,16 +3,12 @@
 
 LE::GOGameDirector::GOGameDirector()
 {
-}
-
-void LE::GOGameDirector::InitLevel(const string& levelName)
-{
-	_LevelName = levelName;
 	_CurrentTurn = 0;
 	_CurrentState = GameState::PLAYER_TURN;
 	_Enemies.clear();
 	_MaxTurns = 100;
 }
+
 
 void LE::GOGameDirector::HandlePlayerInput()
 {
@@ -52,7 +48,7 @@ void LE::GOGameDirector::PreUpdate()
 	if (_CurrentState != GameState::PLAYER_TURN) return;
 	CheckGameOverConditions();
 	HandlePlayerInput();
-	//EndTurn();
+	EndTurn();
 }
 
 void LE::GOGameDirector::Draw2D()

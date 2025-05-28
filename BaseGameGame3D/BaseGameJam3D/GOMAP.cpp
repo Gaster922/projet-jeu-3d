@@ -58,7 +58,7 @@ void GOMap::LoadLevelFromFile()
         if (line.empty()) continue;
 
         if (!_levelData.empty() && line.size() != _levelData[0].size()) {
-            LOG("Erreur : lignes de largeur incohérente dans le niveau (" + std::to_string(line.size()) + " au lieu de " + std::to_string(_levelData[0].size()) + ")", TLevel::eERROR);
+            LOG("Erreur : lignes de largeur incohï¿½rente dans le niveau (" + std::to_string(line.size()) + " au lieu de " + std::to_string(_levelData[0].size()) + ")", TLevel::eERROR);
             return;
         }
 
@@ -93,10 +93,10 @@ void GOMap::LoadLevelFromFile()
     }
 
     if (!playerStartFound) {
-        LOG("Attention : aucune position de départ 's' trouvée dans la carte !", TLevel::eWARNING);
+        LOG("Attention : aucune position de dï¿½part 's' trouvï¿½e dans la carte !", TLevel::eWARNING);
     }
 
-    LOG("Carte chargée avec succès : " + std::to_string(_width) + "x" + std::to_string(_height), TLevel::eINFO);
+    LOG("Carte chargï¿½e avec succï¿½s : " + std::to_string(_width) + "x" + std::to_string(_height), TLevel::eINFO);
 }
 
 
@@ -120,7 +120,7 @@ void GOMap::Create3DLevel()
                 CreateWallTile(x, z);
                 break;
 
-            case 's': // Point de départ
+            case 's': // Point de dï¿½part
                 CreateStartTile(x, z);
                 break;
 
@@ -138,8 +138,8 @@ void GOMap::Create3DLevel()
                 CreatePatrouilleurTile(x, z);
                 break;
 
-            case 'l': // Éclaireur
-            case 'j': // Éclaireur
+            case 'l': // ï¿½claireur
+            case 'j': // ï¿½claireur
                 CreateEclaireurTile(x, z);
                 break;
 
@@ -149,14 +149,14 @@ void GOMap::Create3DLevel()
                 break;
 
             default:
-                // Pour les caractères non reconnus, on crée un plancher par défaut
+                // Pour les caractï¿½res non reconnus, on crï¿½e un plancher par dï¿½faut
                 CreateFloorTile(x, z);
                 break;
             }
         }
     }
 
-    LOG("Création du niveau 3D terminée.", TLevel::eINFO);
+    LOG("Crï¿½ation du niveau 3D terminï¿½e.", TLevel::eINFO);
 }
 
 

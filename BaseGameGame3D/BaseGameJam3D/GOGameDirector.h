@@ -18,7 +18,6 @@ namespace LE
 
 			GOGameDirector();
 
-			void InitLevel(const string& levelName);
 			void SetPlayer(std::shared_ptr<GameObject> player) { _Player = player; }
 			void AddEnemy(std::shared_ptr<GameObject> enemy) { _Enemies.push_back(enemy); }
 			
@@ -39,7 +38,6 @@ namespace LE
 
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;
-			string _LevelName;
 
 			std::shared_ptr<GameObject> _Player;
 			std::vector<shared_ptr<GameObject>> _Enemies;
