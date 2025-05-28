@@ -59,7 +59,7 @@ void GOMap::LoadLevelFromFile()
         if (line.empty()) continue;
 
         if (!_levelData.empty() && line.size() != _levelData[0].size()) {
-            LOG("Erreur : lignes de largeur incohérente dans le niveau (" + std::to_string(line.size()) + " au lieu de " + std::to_string(_levelData[0].size()) + ")", TLevel::eERROR);
+            LOG("Erreur : lignes de largeur incohï¿½rente dans le niveau (" + std::to_string(line.size()) + " au lieu de " + std::to_string(_levelData[0].size()) + ")", TLevel::eERROR);
             return;
         }
 
@@ -94,10 +94,10 @@ void GOMap::LoadLevelFromFile()
     }
 
     if (!playerStartFound) {
-        LOG("Attention : aucune position de départ 's' trouvée dans la carte !", TLevel::eWARNING);
+        LOG("Attention : aucune position de dï¿½part 's' trouvï¿½e dans la carte !", TLevel::eWARNING);
     }
 
-    LOG("Carte chargée avec succès : " + std::to_string(_width) + "x" + std::to_string(_height), TLevel::eINFO);
+    LOG("Carte chargï¿½e avec succï¿½s : " + std::to_string(_width) + "x" + std::to_string(_height), TLevel::eINFO);
 }
 
 
@@ -123,6 +123,8 @@ void GOMap::Create3DLevel()
 
             case 's': 
                 CreateStartTile(x, z);
+				_Player = AddNew<GOPlayer>(GridToWorldPosition(x, z));
+				_Player->Load();
                 break;
 
             case 'f': 
@@ -138,28 +140,32 @@ void GOMap::Create3DLevel()
             case 'v': 
                 CreatePatrouilleurTile(x, z);
                 break;
-			case 'i': 
+
+			      case 'i': 
             case 'l': 
-			case 'k': 
+			      case 'k': 
             case 'j': 
                 CreateEclaireurTile(x, z);
                 break;
+                
             case '+': 
             case '-': 
                 CreateTouretteTile(x, z);
                 break;
+                
             case 'z': // Nouveau zombie
                 CreateZombieTile(x, z);
                 break;
 
             default:
+                // Pour les caractï¿½res non reconnus, on crï¿½e un plancher par dï¿½faut
                 CreateFloorTile(x, z);
                 break;
             }
         }
     }
 
-    LOG("Création du niveau 3D terminée.", TLevel::eINFO);
+    LOG("Crï¿½ation du niveau 3D terminï¿½e.", TLevel::eINFO);
 }
 
 

@@ -109,13 +109,12 @@ int main()
 	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
     auto root = engine->FindScene("GamePlayScene");
-    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1"); // ******* À REMETTRE ******* \\
-    map->Load();
-
+    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
+    std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
 
     // ACTEURS
-   // auto player = root->AddNew<LE::GOPlayer>(Vector3{ 0.f, 0.f, 0.f });
-   // auto patrouilleur = root->AddNew<LE::GOPatrouilleur>(Vector3{ 1.f, 0.f, 0.f });
+    //auto player = root->AddNew<LE::GOPlayer>(Vector3{ 0.f, 0.f, 0.f });
+    //auto patrouilleur = root->AddNew<LE::GOPatrouilleur>(Vector3{ 1.f, 0.f, 0.f });
 	//auto zombie = root->AddNew<LE::GOZombie>(Vector3{ 2.f, 0.f, 0.f });
 	//auto courseur = root->AddNew<LE::GOCourseur>(Vector3{ 3.f, 0.f, 0.f });
 	//auto eclaireur = root->AddNew<LE::GOEclaireur>(Vector3{ 4.f, 0.f, 0.f });
@@ -128,10 +127,16 @@ int main()
 
     // game director
     auto gameDirector = root->AddNew<LE::GOGameDirector>();
-    std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-   // gameDirector->SetPlayer(player);
-   // gameDirector->AddEnemy(patrouilleur);
-	//gameDirector->AddEnemy(zombie);
+	gameDirector->SetMap(map);
+
+
+    gameDirector->SetPlayer(map->GetPlayer());
+    /*
+    for (auto& enemy : map->GetEnemies()) {
+        gameDirector->AddEnemy(enemy);
+    }
+    */
+
 
 	root->AddGameObject2D(gameDirector);
 

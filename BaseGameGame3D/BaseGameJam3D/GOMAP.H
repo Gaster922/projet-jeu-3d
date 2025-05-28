@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include "LoopEngine/BaseObject.h"
 #include "LoopEngine/GameObject/GOComposite.h"
+#include "GOPlayer.h"
 
 namespace LE
 {
@@ -18,7 +19,7 @@ namespace LE
         std::string _FilePathToLoad;
         std::string _LevelName;
 
-        // Modèles et textures pour les éléments du niveau
+        // Modï¿½les et textures pour les ï¿½lï¿½ments du niveau
         std::unordered_map<char, std::string> _modelPaths;
         std::unordered_map<char, std::string> _texturePaths;
 
@@ -26,7 +27,7 @@ namespace LE
         int _width = 0;
         int _height = 0;
 
-        // Éléments du niveau
+        // ï¿½lï¿½ments du niveau
         std::vector<std::string> _levelData;
         Vector3 _playerStartPosition;
         std::vector<Vector3> _exitPositions;
@@ -41,19 +42,26 @@ namespace LE
         Vector3 GetPlayerStartPosition() const { return _playerStartPosition; }
         const std::vector<Vector3>& GetExitPositions() const { return _exitPositions; }
 
+        std::shared_ptr<GOPlayer> GetPlayer() const { return _Player; }
+		//std::vector<std::shared_ptr<GOEnnemi>> GetEnemies() const { return _Enemies; }
+
     private:
         void LoadLevelFromFile();
         void Create3DLevel();
         void CreateFloorTile(int x, int z);
         void CreateWallTile(int x, int z);
-		void CreateStartTile(int x, int z);
-		void CreateExitTile(int x, int z);
+		    void CreateStartTile(int x, int z);
+		    void CreateExitTile(int x, int z);
         void CreateCourseurTile(int x, int z);    
         void CreatePatrouilleurTile(int x, int z); 
         void CreateEclaireurTile(int x, int z);    
         void CreateTouretteTile(int x, int z);
         void CreateZombieTile(int x, int z);
         Vector3 GridToWorldPosition(int x, int z) const;
+        
         float GetRandomRotationAngle();
+
+		    std::shared_ptr<GOPlayer> _Player;
+		    //std::vector<std::shared_ptr<GOEnnemi>> _Enemies;
     };
 }

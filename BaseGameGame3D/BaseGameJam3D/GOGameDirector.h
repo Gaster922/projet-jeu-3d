@@ -1,6 +1,10 @@
 #pragma once
 
 #include "LoopEngine/GameObject/GO.h"
+#include "GOPlayer.h"
+#include "GOEnnemi.h"
+#include "GOMap.h"
+
 
 using namespace std;
 
@@ -18,9 +22,9 @@ namespace LE
 
 			GOGameDirector();
 
-			void InitLevel(const string& levelName);
-			void SetPlayer(std::shared_ptr<GameObject> player) { _Player = player; }
-			void AddEnemy(std::shared_ptr<GameObject> enemy) { _Enemies.push_back(enemy); }
+			void SetPlayer(std::shared_ptr<GOPlayer> player) { _Player = player; }
+			void AddEnemy(std::shared_ptr<GOEnnemi> enemy) { _Enemies.push_back(enemy); }
+			void SetMap(std::shared_ptr<GOMap> map) { _Map = map; }
 			
 
 			virtual void PreUpdate() override;
@@ -32,17 +36,18 @@ namespace LE
 			void EndTurn();
 			//void ExecuteEnemyLogic();
 			void CheckGameOverConditions();
-			void ProcessTurn();
+			void EnnemyTurn();
 			void ResetGame();
 
 			GameState _CurrentState;;
 
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;
-			string _LevelName;
+			bool _Initialized = false;
 
-			std::shared_ptr<GameObject> _Player;
-			std::vector<shared_ptr<GameObject>> _Enemies;
+			std::shared_ptr<GOPlayer> _Player;
+			std::vector<shared_ptr<GOEnnemi>> _Enemies;
+			std::shared_ptr<GOMap> _Map;
 			//std::vector<shared_ptr<GameObject>> _Lasers;
 
 			void ShowMouvementCursors();
