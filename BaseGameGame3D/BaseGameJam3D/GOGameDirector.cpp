@@ -23,7 +23,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 		EndTurn();
 	}
 	else if (IsKeyPressed(KEY_A)) {
-		_Player->moveLeft();
+		//_Player->moveLeft();
 		cout << "Left" << endl;
 	}
 	else if (IsKeyPressed(KEY_D)) {

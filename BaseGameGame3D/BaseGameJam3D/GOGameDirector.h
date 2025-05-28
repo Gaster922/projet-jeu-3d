@@ -22,8 +22,8 @@ namespace LE
 
 			GOGameDirector();
 
-			void SetPlayer(std::shared_ptr<GameObject> player) { _Player = player; }
-			void AddEnemy(std::shared_ptr<GameObject> enemy) { _Enemies.push_back(enemy); }
+			void SetPlayer(std::shared_ptr<GOPlayer> player) { _Player = player; }
+			void AddEnemy(std::shared_ptr<GOEnnemi> enemy) { _Enemies.push_back(enemy); }
 			
 
 			virtual void PreUpdate() override;

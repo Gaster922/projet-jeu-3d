@@ -129,9 +129,9 @@ int main()
     // game director
     auto gameDirector = root->AddNew<LE::GOGameDirector>();
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-    gameDirector->SetPlayer(player);
-    gameDirector->AddEnemy(patrouilleur);
-	gameDirector->AddEnemy(zombie);
+    //gameDirector->SetPlayer(player);
+    //gameDirector->AddEnemy(patrouilleur);
+	//gameDirector->AddEnemy(zombie);
 
 	root->AddGameObject2D(gameDirector);
 
