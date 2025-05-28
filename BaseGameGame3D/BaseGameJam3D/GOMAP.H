@@ -51,7 +51,9 @@ namespace LE
         void CreateCourseurTile(int x, int z);    
         void CreatePatrouilleurTile(int x, int z); 
         void CreateEclaireurTile(int x, int z);    
-        void CreateTouretteTile(int x, int z);     
+        void CreateTouretteTile(int x, int z);
+        void CreateZombieTile(int x, int z);
         Vector3 GridToWorldPosition(int x, int z) const;
+        float GetRandomRotationAngle();
     };
 }

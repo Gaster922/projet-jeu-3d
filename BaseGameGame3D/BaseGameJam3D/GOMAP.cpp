@@ -13,6 +13,7 @@
 #include "GOEclaireur.h"
 #include "GOCourseur.h"
 #include "GOTourette.h"
+#include <random>
 
 using namespace LE;
 
@@ -112,44 +113,46 @@ void GOMap::Create3DLevel()
 
             switch (tile)
             {
-            case '.': // Plancher normal
+            case '.': 
                 CreateFloorTile(x, z);
                 break;
 
-            case '=': // Mur
+            case '=': 
                 CreateWallTile(x, z);
                 break;
 
-            case 's': // Point de départ
+            case 's': 
                 CreateStartTile(x, z);
                 break;
 
-            case 'f': // Sortie
+            case 'f': 
                 CreateExitTile(x, z);
                 break;
 
-            case 'd': // Courseur
-            case 'g': // Courseur
+            case 'd': 
+            case 'g': 
                 CreateCourseurTile(x, z);
                 break;
 
-            case 'h': // Patrouilleur
-            case 'v': // Patrouilleur
+            case 'h': 
+            case 'v': 
                 CreatePatrouilleurTile(x, z);
                 break;
-
-            case 'l': // Éclaireur
-            case 'j': // Éclaireur
+			case 'i': 
+            case 'l': 
+			case 'k': 
+            case 'j': 
                 CreateEclaireurTile(x, z);
                 break;
-
-            case '+': // Tourette
-            case '-': // Tourette
+            case '+': 
+            case '-': 
                 CreateTouretteTile(x, z);
+                break;
+            case 'z': // Nouveau zombie
+                CreateZombieTile(x, z);
                 break;
 
             default:
-                // Pour les caractères non reconnus, on crée un plancher par défaut
                 CreateFloorTile(x, z);
                 break;
             }
@@ -160,7 +163,9 @@ void GOMap::Create3DLevel()
 }
 
 
-
+// --------------------------------
+// IL SEMBLE AVOIR UN PROBLME AVEC LES SET COMME SCALE ET ROTATION
+// ---------------------------------
 
 void GOMap::CreateFloorTile(int x, int z)
 {
@@ -180,6 +185,16 @@ void GOMap::CreateWallTile(int x, int z)
     wall->SetPosition3D(pos);
     wall->SetScale({ 1.0f, 1.0f, 1.0f });
     wall->SetName("Wall_" + std::to_string(x) + "_" + std::to_string(z));
+    
+    bool wallLeft = (x > 0) && (_levelData[z][x-1] == '=');
+    bool wallRight = (x < _width-1) && (_levelData[z][x+1] == '=');
+    bool wallUp = (z > 0) && (_levelData[z-1][x] == '=');
+    bool wallDown = (z < _height-1) && (_levelData[z+1][x] == '=');
+    
+    if (wallLeft || wallRight) {
+        wall->SetRotationAngle(90.0f);
+        wall->SetRotationAxis({ 0.0f, 90.0f, 0.0f }); 
+    }
 }
 
 void GOMap::CreateStartTile(int x, int z)
@@ -202,15 +217,15 @@ void GOMap::CreateExitTile(int x, int z)
     exit->SetName("Exit_" + std::to_string(x) + "_" + std::to_string(z));
 }
 
-void GOMap::CreateCourseurTile(int x, int z)
-{
+void GOMap::CreateCourseurTile(int x, int z) {
     auto courseur = AddNew<GOCourseur>(GridToWorldPosition(x, z));
     courseur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.1f; 
+    pos.y += 0.1f;
     courseur->SetPosition3D(pos);
     courseur->SetScale({ 1.0f, 1.0f, 1.0f });
     courseur->SetName("Courseur_" + std::to_string(x) + "_" + std::to_string(z));
+    courseur->SetRotationAngle(GetRandomRotationAngle());
 }
 
 void GOMap::CreatePatrouilleurTile(int x, int z)
@@ -222,6 +237,7 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
     patrouilleur->SetPosition3D(pos);
     patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
     patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
+    patrouilleur->SetRotationAngle(GetRandomRotationAngle());
 }
 
 void GOMap::CreateEclaireurTile(int x, int z)
@@ -233,6 +249,23 @@ void GOMap::CreateEclaireurTile(int x, int z)
     eclaireur->SetPosition3D(pos);
     eclaireur->SetScale({ 1.0f, 1.0f, 1.0f });
     eclaireur->SetName("Eclaireur_" + std::to_string(x) + "_" + std::to_string(z));
+
+    char tileChar = _levelData[z][x];
+
+    switch (tileChar) {
+    case 'i': 
+        eclaireur->SetRotationAngle(0.0f);
+        break;
+    case 'l': 
+        eclaireur->SetRotationAngle(90.0f);
+        break;
+    case 'k': 
+        eclaireur->SetRotationAngle(180.0f);
+        break;
+    case 'j': 
+        eclaireur->SetRotationAngle(270.0f);
+        break;
+    }
 }
 
 void GOMap::CreateTouretteTile(int x, int z)
@@ -244,10 +277,20 @@ void GOMap::CreateTouretteTile(int x, int z)
     tourette->SetScale({ 0.1f, 0.1f, 0.1f });
     tourette->SetPosition3D(pos);
     tourette->SetName("Tourette_" + std::to_string(x) + "_" + std::to_string(z));
+    tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
 }
 
-
-
+void GOMap::CreateZombieTile(int x, int z)
+{
+    auto zombie = AddNew<GOZombie>(GridToWorldPosition(x, z));
+    zombie->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f;
+    zombie->SetPosition3D(pos);
+    zombie->SetScale({ 1.0f, 1.0f, 1.0f });
+    zombie->SetName("Zombie_" + std::to_string(x) + "_" + std::to_string(z));
+    zombie->SetRotationAngle(GetRandomRotationAngle());
+}
 
 Vector3 GOMap::GridToWorldPosition(int x, int z) const
 {
@@ -255,4 +298,18 @@ Vector3 GOMap::GridToWorldPosition(int x, int z) const
     float offsetZ = -_height / 2.0f + 0.5f;
 
     return Vector3{ x + offsetX, 0.0f, z + offsetZ };
+}
+
+float GOMap::GetRandomRotationAngle() {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dis(0, 3);
+
+    switch (dis(gen)) {
+    case 0: return 0.0f;    // Nord
+    case 1: return 90.0f;   // Est
+    case 2: return 180.0f;  // Sud
+    case 3: return 270.0f;  // Ouest
+    default: return 0.0f;   
+    }
 }
