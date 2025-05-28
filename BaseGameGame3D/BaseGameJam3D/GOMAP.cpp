@@ -4,6 +4,16 @@
 #include <fstream>
 #include <algorithm>
 #include "LoopEngine/Engine.h"
+#include "GOMur.h"
+#include "GOPlancher.h"
+#include "GOCaseArrivee.h"
+#include "GOCaseDepart.h"
+#include "GOZombie.h"
+#include "GOPatrouilleur.h"
+#include "GOEclaireur.h"
+#include "GOCourseur.h"
+#include "GOTourette.h"
+
 using namespace LE;
 
 GOMap::GOMap(const std::string& InMapFileName, const std::string& InLevelName)
@@ -11,7 +21,6 @@ GOMap::GOMap(const std::string& InMapFileName, const std::string& InLevelName)
     _FilePathToLoad(InMapFileName),
     _LevelName(InLevelName)
 {
-    SetupModelPaths();
 }
 
 GOMap::~GOMap()
@@ -91,27 +100,6 @@ void GOMap::LoadLevelFromFile()
 }
 
 
-void GOMap::SetupModelPaths()
-{
-
-    _modelPaths['.'] = "../common/3D/FloorTile.glb";
-    //_texturePaths['.'] = "../common/3D/Tex_Floor_colormap.png"s;
-    _modelPaths['='] =  "../common/3D/Wall.glb";
-    //_texturePaths['='] =  "../common/3D/Tex_Wall.png"s;
-
-    // Add error checking for file existence
-    for (auto& [key, path] : _modelPaths) {
-        if (!FileExists(path.c_str())) {
-            LOG("Error: Model file not found: " + path, TLevel::eERROR);
-        }
-    }
-    /*for (auto& [key, path] : _texturePaths) {
-        if (!FileExists(path.c_str())) {
-            LOG("Error: Texture file not found: " + path, TLevel::eERROR);
-        }
-    }*/
-}
-
 void GOMap::Create3DLevel()
 {
     if (_levelData.empty()) return;
@@ -122,65 +110,144 @@ void GOMap::Create3DLevel()
         {
             char tile = _levelData[z][x];
 
-            if (tile == '.')
+            switch (tile)
             {
+            case '.': // Plancher normal
                 CreateFloorTile(x, z);
-            }
+                break;
 
-            if (tile == '=')
-            {
+            case '=': // Mur
                 CreateWallTile(x, z);
+                break;
+
+            case 's': // Point de départ
+                CreateStartTile(x, z);
+                break;
+
+            case 'f': // Sortie
+                CreateExitTile(x, z);
+                break;
+
+            case 'd': // Courseur
+            case 'g': // Courseur
+                CreateCourseurTile(x, z);
+                break;
+
+            case 'h': // Patrouilleur
+            case 'v': // Patrouilleur
+                CreatePatrouilleurTile(x, z);
+                break;
+
+            case 'l': // Éclaireur
+            case 'j': // Éclaireur
+                CreateEclaireurTile(x, z);
+                break;
+
+            case '+': // Tourette
+            case '-': // Tourette
+                CreateTouretteTile(x, z);
+                break;
+
+            default:
+                // Pour les caractères non reconnus, on crée un plancher par défaut
+                CreateFloorTile(x, z);
+                break;
             }
         }
     }
 
-    LOG("Création des murs et sols terminée.", TLevel::eINFO);
+    LOG("Création du niveau 3D terminée.", TLevel::eINFO);
 }
+
 
 
 
 void GOMap::CreateFloorTile(int x, int z)
 {
-    auto floor = AddNew<GO3DModel>(_modelPaths['.']);
+    auto floor = AddNew<GOPlancher>(GridToWorldPosition(x, z));
     floor->Load();
     floor->SetPosition3D(GridToWorldPosition(x, z));
     floor->SetScale({ 1.0f, 1.0f, 1.0f });
     floor->SetName("Floor_" + std::to_string(x) + "_" + std::to_string(z));
-
 }
 
 void GOMap::CreateWallTile(int x, int z)
 {
-    auto wall = AddNew<GO3DModel>(_modelPaths['=']);
+    auto wall = AddNew<GOMur>(GridToWorldPosition(x, z));
     wall->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.5f; 
+    pos.y += 0.1f; 
     wall->SetPosition3D(pos);
     wall->SetScale({ 1.0f, 1.0f, 1.0f });
     wall->SetName("Wall_" + std::to_string(x) + "_" + std::to_string(z));
 }
 
-void GOMap::CreateSpecialTile(int x, int z, char tileType)
+void GOMap::CreateStartTile(int x, int z)
 {
-    if (_modelPaths.find(tileType) == _modelPaths.end()) return;
-
-    auto special = AddNew<GO3DModel>(_modelPaths[tileType], _texturePaths[tileType]);
-    Vector3 pos = GridToWorldPosition(x, z);
-
-    
-    if (tileType == 'd' || tileType == 'g') 
-    {
-        pos.y += 0.25f;
-    }
-    else 
-    {
-        pos.y += 0.5f;
-    }
-
-    special->SetPosition3D(pos);
-    special->SetScale({ 1.0f, 1.0f, 1.0f });
-    special->SetName(std::string("Special_") + tileType + "_" + std::to_string(x) + "_" + std::to_string(z));
+    auto start = AddNew<GOCaseDepart>(GridToWorldPosition(x, z));
+    start->Load();
+    start->SetPosition3D(GridToWorldPosition(x, z));
+    start->SetScale({ 1.0f, 1.0f, 1.0f });
+    start->SetName("Start_" + std::to_string(x) + "_" + std::to_string(z));
 }
+
+void GOMap::CreateExitTile(int x, int z)
+{
+    auto exit = AddNew<GOCaseArrivee>(GridToWorldPosition(x, z));
+    exit->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f; 
+    exit->SetPosition3D(pos);
+    exit->SetScale({ 1.0f, 1.0f, 1.0f });
+    exit->SetName("Exit_" + std::to_string(x) + "_" + std::to_string(z));
+}
+
+void GOMap::CreateCourseurTile(int x, int z)
+{
+    auto courseur = AddNew<GOCourseur>(GridToWorldPosition(x, z));
+    courseur->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f; 
+    courseur->SetPosition3D(pos);
+    courseur->SetScale({ 1.0f, 1.0f, 1.0f });
+    courseur->SetName("Courseur_" + std::to_string(x) + "_" + std::to_string(z));
+}
+
+void GOMap::CreatePatrouilleurTile(int x, int z)
+{
+    auto patrouilleur = AddNew<GOPatrouilleur>(GridToWorldPosition(x, z));
+    patrouilleur->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f;
+    patrouilleur->SetPosition3D(pos);
+    patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
+    patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
+}
+
+void GOMap::CreateEclaireurTile(int x, int z)
+{
+    auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z));
+    eclaireur->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f;
+    eclaireur->SetPosition3D(pos);
+    eclaireur->SetScale({ 1.0f, 1.0f, 1.0f });
+    eclaireur->SetName("Eclaireur_" + std::to_string(x) + "_" + std::to_string(z));
+}
+
+void GOMap::CreateTouretteTile(int x, int z)
+{
+    auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z));
+    tourette->Load();
+    Vector3 pos = GridToWorldPosition(x, z);
+    pos.y += 0.1f; 
+    tourette->SetScale({ 0.1f, 0.1f, 0.1f });
+    tourette->SetPosition3D(pos);
+    tourette->SetName("Tourette_" + std::to_string(x) + "_" + std::to_string(z));
+}
+
+
+
 
 Vector3 GOMap::GridToWorldPosition(int x, int z) const
 {
