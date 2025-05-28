@@ -1,6 +1,10 @@
 #pragma once
 
 #include "LoopEngine/GameObject/GO.h"
+#include "GOPlayer.h"
+#include "GOEnnemi.h"
+#include "GOMap.h"
+
 
 using namespace std;
 
@@ -39,8 +43,9 @@ namespace LE
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;
 
-			std::shared_ptr<GameObject> _Player;
-			std::vector<shared_ptr<GameObject>> _Enemies;
+			std::shared_ptr<GOPlayer> _Player;
+			std::vector<shared_ptr<GOEnnemi>> _Enemies;
+			std::shared_ptr<GOMap> _Map;
 			//std::vector<shared_ptr<GameObject>> _Lasers;
 
 			void ShowMouvementCursors();
