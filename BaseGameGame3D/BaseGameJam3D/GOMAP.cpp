@@ -176,7 +176,7 @@ void GOMap::CreateWallTile(int x, int z)
     auto wall = AddNew<GOMur>(GridToWorldPosition(x, z));
     wall->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.5f; 
+    pos.y += 0.1f; 
     wall->SetPosition3D(pos);
     wall->SetScale({ 1.0f, 1.0f, 1.0f });
     wall->SetName("Wall_" + std::to_string(x) + "_" + std::to_string(z));
@@ -207,7 +207,7 @@ void GOMap::CreateCourseurTile(int x, int z)
     auto courseur = AddNew<GOCourseur>(GridToWorldPosition(x, z));
     courseur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.5f; 
+    pos.y += 0.1f; 
     courseur->SetPosition3D(pos);
     courseur->SetScale({ 1.0f, 1.0f, 1.0f });
     courseur->SetName("Courseur_" + std::to_string(x) + "_" + std::to_string(z));
@@ -218,7 +218,7 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
     auto patrouilleur = AddNew<GOPatrouilleur>(GridToWorldPosition(x, z));
     patrouilleur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.5f;
+    pos.y += 0.1f;
     patrouilleur->SetPosition3D(pos);
     patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
     patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
@@ -229,7 +229,7 @@ void GOMap::CreateEclaireurTile(int x, int z)
     auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z));
     eclaireur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.5f;
+    pos.y += 0.1f;
     eclaireur->SetPosition3D(pos);
     eclaireur->SetScale({ 1.0f, 1.0f, 1.0f });
     eclaireur->SetName("Eclaireur_" + std::to_string(x) + "_" + std::to_string(z));
@@ -240,9 +240,9 @@ void GOMap::CreateTouretteTile(int x, int z)
     auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z));
     tourette->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 1.0f; 
+    pos.y += 0.1f; 
+    tourette->SetScale({ 0.1f, 0.1f, 0.1f });
     tourette->SetPosition3D(pos);
-    tourette->SetScale({ 1.0f, 1.0f, 1.0f });
     tourette->SetName("Tourette_" + std::to_string(x) + "_" + std::to_string(z));
 }
 
