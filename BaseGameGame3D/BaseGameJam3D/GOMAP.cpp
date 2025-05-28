@@ -122,6 +122,8 @@ void GOMap::Create3DLevel()
 
             case 's': // Point de d�part
                 CreateStartTile(x, z);
+				_Player = AddNew<GOPlayer>(GridToWorldPosition(x, z));
+				_Player->Load();
                 break;
 
             case 'f': // Sortie

@@ -14,41 +14,70 @@ void LE::GOGameDirector::HandlePlayerInput()
 {
 	if (_CurrentState != GameState::PLAYER_TURN) return;
 
-	if (IsKeyPressed(KEY_K))
-	{
-		_CurrentState = GameState::GAME_OVER_LOSE;
-	}
-	else if (IsKeyPressed(KEY_P))
-	{
-		EndTurn();
-	}
-	else if (IsKeyPressed(KEY_A)) {
-		//_Player->moveLeft();
-		cout << "Left" << endl;
-	}
-	else if (IsKeyPressed(KEY_D)) {
-		//_Player.moveRight();
-	}
-	else if (IsKeyPressed(KEY_W)) {
-		//_Player.moveForward();
-	}
-	else if (IsKeyPressed(KEY_S)) {
-		//_Player.moveBackward();
+	switch (GetKeyPressed()) {
+		case KEY_K:
+			_CurrentState = GameState::GAME_OVER_LOSE;
+			break;
+
+		case KEY_P:
+			EndTurn();
+			break;
+
+		case KEY_A:
+			_Player->MoveLeft();
+			EndTurn();
+			break;
+		
+		case KEY_D:
+			_Player->MoveRight();
+			EndTurn();
+			break;
+
+		case KEY_W: 
+			_Player->MoveForward();
+			EndTurn();
+			break;
+
+		case KEY_S: 
+			_Player->MoveBackward();
+			EndTurn();
+			break;
 	}
 }
 
 void LE::GOGameDirector::EndTurn()
 {
-	//...
 	_CurrentTurn++;
+	if (_CurrentTurn >= _MaxTurns)
+	{
+		_CurrentState = GameState::GAME_OVER_LOSE;
+	}
+	else
+	{
+		_CurrentState = GameState::ENNEMI_TURN;
+	}
 }
 
 void LE::GOGameDirector::PreUpdate()
 {
-	if (_CurrentState != GameState::PLAYER_TURN) return;
+	if (!_Initialized) {
+		if (_Map) {
+			_Player = _Map->GetPlayer();
+			/*
+				auto enemies = _Map->GetEnemies();
+				for (const auto& enemy : enemies) {
+					AddEnemy(enemy);
+				}
+			*/
+		_Initialized = true;
+		}
+	}
+
 	CheckGameOverConditions();
 	HandlePlayerInput();
-	EndTurn();
+	if (_CurrentState == GameState::ENNEMI_TURN) {
+		EnnemyTurn();
+	}
 }
 
 void LE::GOGameDirector::Draw2D()
@@ -62,8 +91,17 @@ void LE::GOGameDirector::LateUpdate()
 
 void LE::GOGameDirector::CheckGameOverConditions()
 {
-	if (_CurrentTurn >= _MaxTurns)
+	if (_CurrentState == GameState::GAME_OVER_LOSE)
 	{
-		_CurrentState = GameState::GAME_OVER_LOSE;
+		// RESET LA GAME TODO
+		SendCommand([](LE::Engine& engine) {
+			engine.SwitchScene("GameOverScene");
+		});
 	}
+}
+
+void LE::GOGameDirector::EnnemyTurn()
+{
+	// TODO : ENNEMY LOGIC
+	_CurrentState = GameState::PLAYER_TURN;
 }

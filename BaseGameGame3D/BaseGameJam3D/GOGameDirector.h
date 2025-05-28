@@ -24,6 +24,7 @@ namespace LE
 
 			void SetPlayer(std::shared_ptr<GOPlayer> player) { _Player = player; }
 			void AddEnemy(std::shared_ptr<GOEnnemi> enemy) { _Enemies.push_back(enemy); }
+			void SetMap(std::shared_ptr<GOMap> map) { _Map = map; }
 			
 
 			virtual void PreUpdate() override;
@@ -35,13 +36,14 @@ namespace LE
 			void EndTurn();
 			//void ExecuteEnemyLogic();
 			void CheckGameOverConditions();
-			void ProcessTurn();
+			void EnnemyTurn();
 			void ResetGame();
 
 			GameState _CurrentState;;
 
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;
+			bool _Initialized = false;
 
 			std::shared_ptr<GOPlayer> _Player;
 			std::vector<shared_ptr<GOEnnemi>> _Enemies;
