@@ -7,6 +7,7 @@
 #include "LoopEngine/BaseObject.h"
 #include "LoopEngine/GameObject/GOComposite.h"
 #include "GOPlayer.h"
+#include "GOEnnemi.h"
 
 namespace LE
 {
@@ -43,25 +44,27 @@ namespace LE
         const std::vector<Vector3>& GetExitPositions() const { return _exitPositions; }
 
         std::shared_ptr<GOPlayer> GetPlayer() const { return _Player; }
-		//std::vector<std::shared_ptr<GOEnnemi>> GetEnemies() const { return _Enemies; }
+		std::vector<std::shared_ptr<GOEnnemi>> GetEnemies() const { return _Enemies; }
+
+        Vector3 GridToWorldPosition(int x, int z) const;
+        Vector2 WorldToGridPosition(const Vector3& position) const;
 
     private:
         void LoadLevelFromFile();
         void Create3DLevel();
         void CreateFloorTile(int x, int z);
         void CreateWallTile(int x, int z);
-		    void CreateStartTile(int x, int z);
-		    void CreateExitTile(int x, int z);
+		void CreateStartTile(int x, int z);
+		void CreateExitTile(int x, int z);
         void CreateCourseurTile(int x, int z);    
         void CreatePatrouilleurTile(int x, int z); 
         void CreateEclaireurTile(int x, int z);    
         void CreateTouretteTile(int x, int z);
         void CreateZombieTile(int x, int z);
-        Vector3 GridToWorldPosition(int x, int z) const;
-        
+
         float GetRandomRotationAngle();
 
-		    std::shared_ptr<GOPlayer> _Player;
-		    //std::vector<std::shared_ptr<GOEnnemi>> _Enemies;
+		std::shared_ptr<GOPlayer> _Player;
+	    std::vector<std::shared_ptr<GOEnnemi>> _Enemies;
     };
 }

@@ -62,18 +62,19 @@ void LE::GOGameDirector::PreUpdate()
 {
 	if (!_Initialized) {
 		if (_Map) {
+			//std::cout<<_Map.
 			_Player = _Map->GetPlayer();
-			/*
-				auto enemies = _Map->GetEnemies();
-				for (const auto& enemy : enemies) {
-					AddEnemy(enemy);
-				}
-			*/
+			
+			auto enemies = _Map->GetEnemies();
+			for (const auto& enemy : enemies) {
+				_Enemies.push_back(enemy);
+			}
+			
 		_Initialized = true;
 		}
 	}
-
-	CheckGameOverConditions();
+	CheckCollisions();
+	CheckIfGameOver();
 	HandlePlayerInput();
 	if (_CurrentState == GameState::ENNEMI_TURN) {
 		EnnemyTurn();
@@ -89,11 +90,11 @@ void LE::GOGameDirector::LateUpdate()
 {
 }
 
-void LE::GOGameDirector::CheckGameOverConditions()
+void LE::GOGameDirector::CheckIfGameOver()
 {
 	if (_CurrentState == GameState::GAME_OVER_LOSE)
 	{
-		// RESET LA GAME TODO
+		// TODO : RESET LA GAME
 		SendCommand([](LE::Engine& engine) {
 			engine.SwitchScene("GameOverScene");
 		});
@@ -104,4 +105,21 @@ void LE::GOGameDirector::EnnemyTurn()
 {
 	// TODO : ENNEMY LOGIC
 	_CurrentState = GameState::PLAYER_TURN;
+}
+
+bool IsSamePosition(const Vector3& a, const Vector3& b) {
+	return a.x == b.x && a.z == b.z;
+}
+
+void LE::GOGameDirector::CheckCollisions()
+{
+	Vector3 playerPosition = _Player->GetPosition3D();
+	for (const auto& enemy : _Enemies) {
+		Vector3 enemyPosition = enemy->GetPosition3D();
+		if (IsSamePosition(playerPosition, enemyPosition)) {
+			std::cout << "Collision detected between player and enemy: " << enemy->GetName() << std::endl;
+
+			_CurrentState = GameState::GAME_OVER_LOSE;
+		}
+	}
 }

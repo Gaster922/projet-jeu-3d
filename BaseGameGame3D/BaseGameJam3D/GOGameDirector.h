@@ -22,11 +22,8 @@ namespace LE
 
 			GOGameDirector();
 
-			void SetPlayer(std::shared_ptr<GOPlayer> player) { _Player = player; }
-			void AddEnemy(std::shared_ptr<GOEnnemi> enemy) { _Enemies.push_back(enemy); }
 			void SetMap(std::shared_ptr<GOMap> map) { _Map = map; }
 			
-
 			virtual void PreUpdate() override;
 			virtual void Draw2D() override; // HUD
 			virtual void LateUpdate() override;
@@ -34,10 +31,11 @@ namespace LE
 		private:
 			void HandlePlayerInput();
 			void EndTurn();
-			//void ExecuteEnemyLogic();
-			void CheckGameOverConditions();
+			void ExecuteEnemyLogic();
+			void CheckIfGameOver();
 			void EnnemyTurn();
 			void ResetGame();
+			void CheckCollisions();
 
 			GameState _CurrentState;;
 

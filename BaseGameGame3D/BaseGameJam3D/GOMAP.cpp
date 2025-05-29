@@ -165,7 +165,7 @@ void GOMap::Create3DLevel()
         }
     }
 
-    LOG("Cr�ation du niveau 3D termin�e.", TLevel::eINFO);
+    LOG("Création du niveau 3D termin�e.", TLevel::eINFO);
 }
 
 
@@ -232,6 +232,7 @@ void GOMap::CreateCourseurTile(int x, int z) {
     courseur->SetScale({ 1.0f, 1.0f, 1.0f });
     courseur->SetName("Courseur_" + std::to_string(x) + "_" + std::to_string(z));
     courseur->SetRotationAngle(GetRandomRotationAngle());
+	_Enemies.push_back(courseur);
 }
 
 void GOMap::CreatePatrouilleurTile(int x, int z)
@@ -244,6 +245,7 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
     patrouilleur->SetScale({ 0.1f,  0.1f,  0.1f });
     patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
     patrouilleur->SetRotationAngle(GetRandomRotationAngle());
+	_Enemies.push_back(patrouilleur);
 }
 
 void GOMap::CreateEclaireurTile(int x, int z)
@@ -272,6 +274,7 @@ void GOMap::CreateEclaireurTile(int x, int z)
         eclaireur->SetRotationAngle(270.0f);
         break;
     }
+	_Enemies.push_back(eclaireur);
 }
 
 void GOMap::CreateTouretteTile(int x, int z)
@@ -284,6 +287,7 @@ void GOMap::CreateTouretteTile(int x, int z)
     tourette->SetPosition3D(pos);
     tourette->SetName("Tourette_" + std::to_string(x) + "_" + std::to_string(z));
     tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
+	_Enemies.push_back(tourette);
 }
 
 void GOMap::CreateZombieTile(int x, int z)
@@ -296,6 +300,7 @@ void GOMap::CreateZombieTile(int x, int z)
     zombie->SetScale({ 1.0f, 1.0f, 1.0f });
     zombie->SetName("Zombie_" + std::to_string(x) + "_" + std::to_string(z));
     zombie->SetRotationAngle(GetRandomRotationAngle());
+	_Enemies.push_back(zombie);
 }
 
 Vector3 GOMap::GridToWorldPosition(int x, int z) const
@@ -304,6 +309,11 @@ Vector3 GOMap::GridToWorldPosition(int x, int z) const
     float offsetZ = -_height / 2.0f + 0.5f;
 
     return Vector3{ x + offsetX, 0.0f, z + offsetZ };
+}
+
+Vector2 LE::GOMap::WorldToGridPosition(const Vector3& position) const
+{
+    return Vector2{ position.x + _width / 2.0f - 0.5f, position.z + _height / 2.0f - 0.5f };
 }
 
 float GOMap::GetRandomRotationAngle() {

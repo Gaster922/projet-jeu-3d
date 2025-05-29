@@ -130,18 +130,7 @@ int main()
 	gameDirector->SetMap(map);
 
 
-    gameDirector->SetPlayer(map->GetPlayer());
-    /*
-    for (auto& enemy : map->GetEnemies()) {
-        gameDirector->AddEnemy(enemy);
-    }
-    */
-
-
 	root->AddGameObject2D(gameDirector);
-
-
-
 
 
     root->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
