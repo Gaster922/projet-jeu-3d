@@ -20,12 +20,12 @@ namespace LE
 			Model _Model{};
 			string _texturePaths[kMaterialChannel] {""s};
 			Texture _firstMaterialChannels[kMaterialChannel]{ {} };
-			float _z = 0.f;
-			float _Rotation = 0.f;
-			//Vector3 _Scale{LE::One3};
-			//Vector3 _RotationAxis = LE::Y3;
-			Vector3 _Scale{ 1.0f, 1.0f, 1.0f };
-			Vector3 _RotationAxis{ 0.0f, 1.0f, 0.0f };
+			//float _z = 0.f;
+			//float _Rotation = 0.f;
+			////Vector3 _Scale{LE::One3};
+			////Vector3 _RotationAxis = LE::Y3;
+			//Vector3 _Scale{ 1.0f, 1.0f, 1.0f };
+			//Vector3 _RotationAxis{ 0.0f, 1.0f, 0.0f };
 
 			Color _Color = WHITE;
 			 

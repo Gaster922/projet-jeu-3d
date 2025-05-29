@@ -124,7 +124,7 @@ void GOMap::Create3DLevel()
             case 's': 
                 CreateStartTile(x, z);
 				_Player = AddNew<GOPlayer>(GridToWorldPosition(x, z));
-				_Player->Load();
+				//_Player->Load();
                 break;
 
             case 'f': 
@@ -176,7 +176,7 @@ void GOMap::Create3DLevel()
 void GOMap::CreateFloorTile(int x, int z)
 {
     auto floor = AddNew<GOPlancher>(GridToWorldPosition(x, z));
-    floor->Load();
+    //floor->Load();
     floor->SetPosition3D(GridToWorldPosition(x, z));
     floor->SetScale({ 1.0f, 1.0f, 1.0f });
     floor->SetName("Floor_" + std::to_string(x) + "_" + std::to_string(z));
@@ -185,7 +185,7 @@ void GOMap::CreateFloorTile(int x, int z)
 void GOMap::CreateWallTile(int x, int z)
 {
     auto wall = AddNew<GOMur>(GridToWorldPosition(x, z));
-    wall->Load();
+    //wall->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f; 
     wall->SetPosition3D(pos);
@@ -197,7 +197,7 @@ void GOMap::CreateWallTile(int x, int z)
     bool wallUp = (z > 0) && (_levelData[z-1][x] == '=');
     bool wallDown = (z < _height-1) && (_levelData[z+1][x] == '=');
     
-    if (wallLeft || wallRight) {
+    if (wallUp || wallDown) {
         wall->SetRotationAngle(90.0f);
         wall->SetRotationAxis({ 0.0f, 90.0f, 0.0f }); 
     }
@@ -206,7 +206,7 @@ void GOMap::CreateWallTile(int x, int z)
 void GOMap::CreateStartTile(int x, int z)
 {
     auto start = AddNew<GOCaseDepart>(GridToWorldPosition(x, z));
-    start->Load();
+    //start->Load();
     start->SetPosition3D(GridToWorldPosition(x, z));
     start->SetScale({ 1.0f, 1.0f, 1.0f });
     start->SetName("Start_" + std::to_string(x) + "_" + std::to_string(z));
@@ -215,7 +215,7 @@ void GOMap::CreateStartTile(int x, int z)
 void GOMap::CreateExitTile(int x, int z)
 {
     auto exit = AddNew<GOCaseArrivee>(GridToWorldPosition(x, z));
-    exit->Load();
+    //exit->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f; 
     exit->SetPosition3D(pos);
@@ -225,7 +225,7 @@ void GOMap::CreateExitTile(int x, int z)
 
 void GOMap::CreateCourseurTile(int x, int z) {
     auto courseur = AddNew<GOCourseur>(GridToWorldPosition(x, z));
-    courseur->Load();
+    //courseur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     courseur->SetPosition3D(pos);
@@ -237,11 +237,11 @@ void GOMap::CreateCourseurTile(int x, int z) {
 void GOMap::CreatePatrouilleurTile(int x, int z)
 {
     auto patrouilleur = AddNew<GOPatrouilleur>(GridToWorldPosition(x, z));
-    patrouilleur->Load();
+    //patrouilleur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     patrouilleur->SetPosition3D(pos);
-    patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
+    patrouilleur->SetScale({ 0.1f,  0.1f,  0.1f });
     patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
     patrouilleur->SetRotationAngle(GetRandomRotationAngle());
 }
@@ -249,11 +249,11 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
 void GOMap::CreateEclaireurTile(int x, int z)
 {
     auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z));
-    eclaireur->Load();
+    //eclaireur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     eclaireur->SetPosition3D(pos);
-    eclaireur->SetScale({ 1.0f, 1.0f, 1.0f });
+    eclaireur->SetScale({ 0.1f,  0.1f, 0.1f });
     eclaireur->SetName("Eclaireur_" + std::to_string(x) + "_" + std::to_string(z));
 
     char tileChar = _levelData[z][x];
@@ -277,7 +277,7 @@ void GOMap::CreateEclaireurTile(int x, int z)
 void GOMap::CreateTouretteTile(int x, int z)
 {
     auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z));
-    tourette->Load();
+    //tourette->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f; 
     tourette->SetScale({ 0.1f, 0.1f, 0.1f });
@@ -289,7 +289,7 @@ void GOMap::CreateTouretteTile(int x, int z)
 void GOMap::CreateZombieTile(int x, int z)
 {
     auto zombie = AddNew<GOZombie>(GridToWorldPosition(x, z));
-    zombie->Load();
+    //zombie->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     zombie->SetPosition3D(pos);
