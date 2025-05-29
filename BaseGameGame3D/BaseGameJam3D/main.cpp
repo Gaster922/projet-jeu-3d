@@ -17,15 +17,7 @@
 #include "LoopEngine/GameObject/GO3DRenderer.h"
 #include "LoopEngine/GameObject/GOCamera3D.h"
 #include "GOGameDirector.h"
-#include "GOMap.h"
-#include "GOZombie.h"
-#include "GOPatrouilleur.h"
-#include "GOPlayer.h"
-#include "GOCourseur.h"
-#include "GOEclaireur.h"
-#include "GOTourette.h"
-#include "GOPlancher.h"
-#include "GOMur.h"
+
 
 using namespace std;
 
@@ -111,24 +103,14 @@ int main()
     auto root = engine->FindScene("GamePlayScene");
     auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
     std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-
-    // ACTEURS
-    //auto player = root->AddNew<LE::GOPlayer>(Vector3{ 0.f, 0.f, 0.f });
-    //auto patrouilleur = root->AddNew<LE::GOPatrouilleur>(Vector3{ 1.f, 0.f, 0.f });
-	//auto zombie = root->AddNew<LE::GOZombie>(Vector3{ 2.f, 0.f, 0.f });
-	//auto courseur = root->AddNew<LE::GOCourseur>(Vector3{ 3.f, 0.f, 0.f });
-	//auto eclaireur = root->AddNew<LE::GOEclaireur>(Vector3{ 4.f, 0.f, 0.f });
-	//auto tourette = root->AddNew<LE::GOTourette>(Vector3{ 5.f, 0.f, 0.f });
-	//auto mur = root->AddNew<LE::GOMur>(Vector3{ 8.f, 0.f, 0.f });   
-	//auto plancher = root->AddNew<LE::GOPlancher>(Vector3{ 10.f, 0.f, 0.f }); 
-
-
+	cam->SetMap(map);
 
 
     // game director
     auto gameDirector = root->AddNew<LE::GOGameDirector>();
 	gameDirector->SetMap(map);
 
+    cam->SetTargetPlayer(map->GetPlayer());
 
 	root->AddGameObject2D(gameDirector);
 
@@ -140,21 +122,25 @@ int main()
     
 
 
-    /*const string modelBridgePath = "3D/bridge.obj"s;
-    const string texelCheckerPath = "resources/texel_checker.png"s;
-    const string diffuseBridgePath = "3D/bridge_diffuse.png"s;
-    auto bridge = root->AddNew<LE::GO3DModel>("INCORRECTE", "INCORRECTE");
-    bridge->SetPosition3D({ 0.f,0.f,0.f });
-    bridge->SetScale({ 0.5f,0.5f,0.5f });*/
-
-
     // ====== GAME OVER SCENE ======
 
 	gameOverRoot->AddNew<LE::GOBackground>("res/game_over_background.png", "GameOverBackground");
 
 	gameOverRoot->AddNew<LE::GOText>(350, 200, "GAME OVER", 48)->SetColor(WHITE);
 	gameOverRoot->AddNew<LE::GOText>(350, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
-    gameOverRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Recommencer", [engine]() {
+    /*
+	auto emoji = gameOverRoot->AddNew<LE::GOText>(480, 150, lastGameOverInfo.victory ? ":-)" : ":-(", 48);
+    emoji->SetColor(WHITE);
+
+    std::string mainMessage = lastGameOverInfo.victory
+        ? TextFormat("Gagné au tour %d/%d", lastGameOverInfo.currentTurn, lastGameOverInfo.maxTurn)
+        : TextFormat("Mort au tour %d/%d", lastGameOverInfo.currentTurn, lastGameOverInfo.maxTurn);
+
+    auto mainText = gameOverRoot->AddNew<LE::GOText>(380, 250, mainMessage, 28);
+    mainText->SetColor(WHITE);
+    */
+
+    gameOverRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Retour", [engine]() {
 		engine->SwitchScene("MenuScene");
 
 		}, "ReturnToMenuButton");
@@ -181,8 +167,6 @@ int main()
                     }
                 }
             }
-			 
-        
     });
 
     engine->SetDraw3DCallback(

@@ -1,6 +1,8 @@
 #include "LoopEngine/Logger.h"
 #include "LoopEngine/GameObject/GoButton.h"
 #include "GOCamera3D.h"
+#include "raymath.h"
+
 
 LE::GOCamera3D::GOCamera3D()
 	:GOComposite("Main camera")
@@ -9,7 +11,7 @@ LE::GOCamera3D::GOCamera3D()
 	_Camera.target = { 0.0f, 0.0f, 0.0f };
 	_Camera.up = { 0.0f, 1.0f, 0.0f };
 	_Camera.fovy = 45.0f;
-	_Camera.projection = CAMERA_PERSPECTIVE;
+	_Camera.projection = CAMERA_CUSTOM;
 }
 
 LE::GOCamera3D::GOCamera3D(const Camera3D& InCamera)
@@ -24,11 +26,22 @@ Camera3D& LE::GOCamera3D::GetCameraRef()
 
 void LE::GOCamera3D::PreUpdate()
 {
-	UpdateCamera(&_Camera, CAMERA_FREE);
-	if (IsKeyPressed('Z'))
-	{
-		_Camera.target = { 0.0f, 0.0f, 0.0f };
+	if (!_PlayerLinked && _Map) {
+		shared_ptr<GOPlayer> player = _Map->GetPlayer();
+		if (player != nullptr) {
+			_TargetPlayer = player;
+			_PlayerLinked = true;
+		}
 	}
+
+	if (_TargetPlayer) {
+		Vector3 playerPosition = _TargetPlayer->GetPosition3D();
+
+		_Camera.position = Vector3Add(playerPosition, _Offset);
+		_Camera.target = playerPosition;
+		_Camera.up = { 0.0f, 1.0f, 0.0f };
+	}
+	UpdateCamera(&_Camera, CAMERA_CUSTOM);
 }
 
 void LE::GOCamera3D::DrawDebug()

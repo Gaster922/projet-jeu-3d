@@ -99,6 +99,12 @@ void LE::GOGameDirector::CheckIfGameOver()
 			engine.SwitchScene("GameOverScene");
 		});
 	}
+	else if (_CurrentState == GameState::GAME_OVER_WIN)
+	{
+		SendCommand([](LE::Engine& engine) {
+			engine.SwitchScene("GameOverScene");
+		});
+	}
 }
 
 void LE::GOGameDirector::EnnemyTurn()
@@ -117,9 +123,15 @@ void LE::GOGameDirector::CheckCollisions()
 	for (const auto& enemy : _Enemies) {
 		Vector3 enemyPosition = enemy->GetPosition3D();
 		if (IsSamePosition(playerPosition, enemyPosition)) {
-			std::cout << "Collision detected between player and enemy: " << enemy->GetName() << std::endl;
-
 			_CurrentState = GameState::GAME_OVER_LOSE;
+			return;
+		}
+	}
+	
+	for (Vector3 exit : _Map->GetExitPositions()) {
+		if (IsSamePosition(playerPosition, exit)) {
+			_CurrentState = GameState::GAME_OVER_WIN;
+			return;
 		}
 	}
 }
