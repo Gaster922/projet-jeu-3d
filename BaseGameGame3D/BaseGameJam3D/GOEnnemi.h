@@ -9,5 +9,10 @@ namespace LE
 	class GOEnnemi : public GO3DModel{
 	public:
 		GOEnnemi(Vector3 position, string modelPath, string texturePath = "");
+
+		void MoveLeft();
+		void MoveRight();
+		void MoveForward();
+		void MoveBackward();
 	};
 }

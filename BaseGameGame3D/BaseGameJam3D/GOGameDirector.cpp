@@ -13,17 +13,17 @@ bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
 {
 	if (!_Map) return false;
 
-	// Convertir la position du monde en coordonnées de grille
-	// En supposant que la grille commence à (0,0) et que chaque case fait 1 unité
+	// Convertir la position du monde en coordonnï¿½es de grille
+	// En supposant que la grille commence ï¿½ (0,0) et que chaque case fait 1 unitï¿½
 	int gridX = static_cast<int>(position.x + _Map->GetWidth() / 2.0f - 0.5f);
 	int gridZ = static_cast<int>(position.z + _Map->GetHeight() / 2.0f - 0.5f);
 
-	// Vérifier les limites de la grille
+	// Vï¿½rifier les limites de la grille
 	if (gridX < 0 || gridX >= _Map->GetWidth() || gridZ < 0 || gridZ >= _Map->GetHeight()) {
-		return true; // Considérer les positions hors limites comme des murs
+		return true; // Considï¿½rer les positions hors limites comme des murs
 	}
 
-	// Vérifier si c'est un mur dans les données de niveau
+	// Vï¿½rifier si c'est un mur dans les donnï¿½es de niveau
 	return _Map->IsWallAt(gridX, gridZ);
 }
 
@@ -50,7 +50,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_A:
 			newPosition = { currentPosition.x + 1.f, currentPosition.y, currentPosition.z };
 			if (!IsWallAtPosition(newPosition)) {
-				_Player->SetRotationAngle(90.0f);
 				_Player->MoveLeft();
 				shouldMove = true;
 			}
@@ -59,7 +58,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_D:
 			newPosition = { currentPosition.x - 1.f, currentPosition.y, currentPosition.z };
 			if (!IsWallAtPosition(newPosition)) {
-				_Player->SetRotationAngle(270.0f);
 				_Player->MoveRight();
 				shouldMove = true;
 			}
@@ -68,7 +66,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_W:
 			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z + 1.f };
 			if (!IsWallAtPosition(newPosition)) {
-				_Player->SetRotationAngle(0);
 				_Player->MoveForward();
 				shouldMove = true;
 			}
@@ -77,7 +74,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_S:
 			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z - 1.f };
 			if (!IsWallAtPosition(newPosition)) {
-				_Player->SetRotationAngle(180.0f);
 				_Player->MoveBackward();
 				shouldMove = true;
 			}
@@ -85,7 +81,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 
 	}
 
-	// Ne terminer le tour que si le joueur a effectivement bougé
+	// Ne terminer le tour que si le joueur a effectivement bougï¿½
 	if (shouldMove) {
 		EndTurn();
 	}
