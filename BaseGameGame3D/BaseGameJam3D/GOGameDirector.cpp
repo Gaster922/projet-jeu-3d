@@ -48,6 +48,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_A:
 			newPosition = { currentPosition.x + 1.f, currentPosition.y, currentPosition.z };
 			if (!IsWallAtPosition(newPosition)) {
+				_Player->SetRotationAngle(90.0f);
 				_Player->MoveLeft();
 				shouldMove = true;
 			}
@@ -56,6 +57,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_D:
 			newPosition = { currentPosition.x - 1.f, currentPosition.y, currentPosition.z };
 			if (!IsWallAtPosition(newPosition)) {
+				_Player->SetRotationAngle(270.0f);
 				_Player->MoveRight();
 				shouldMove = true;
 			}
@@ -64,6 +66,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_W:
 			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z + 1.f };
 			if (!IsWallAtPosition(newPosition)) {
+				_Player->SetRotationAngle(0);
 				_Player->MoveForward();
 				shouldMove = true;
 			}
@@ -72,6 +75,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 		case KEY_S:
 			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z - 1.f };
 			if (!IsWallAtPosition(newPosition)) {
+				_Player->SetRotationAngle(180.0f);
 				_Player->MoveBackward();
 				shouldMove = true;
 			}
