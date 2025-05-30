@@ -119,26 +119,31 @@ void GOMap::Create3DLevel()
 
             case '=': 
                 CreateWallTile(x, z);
+                CreateFloorTile(x, z);
                 break;
 
             case 's': 
                 CreateStartTile(x, z);
 				_Player = AddNew<GOPlayer>(GridToWorldPosition(x, z));
 				_Player->SetRotationAngle(90.0f);
+                CreateFloorTile(x, z);
                 break;
 
             case 'f': 
                 CreateExitTile(x, z);
+                CreateFloorTile(x, z);
                 break;
 
             case 'd': 
             case 'g': 
                 CreateCourseurTile(x, z);
+                CreateFloorTile(x, z);
                 break;
 
             case 'h': 
             case 'v': 
                 CreatePatrouilleurTile(x, z);
+                CreateFloorTile(x, z);
                 break;
 
 			      case 'i': 
@@ -146,19 +151,21 @@ void GOMap::Create3DLevel()
 			      case 'k': 
             case 'j': 
                 CreateEclaireurTile(x, z);
+                CreateFloorTile(x, z);
                 break;
                 
             case '+': 
             case '-': 
                 CreateTouretteTile(x, z);
+                CreateFloorTile(x, z);
                 break;
                 
-            case 'z': // Nouveau zombie
+            case 'z': 
                 CreateZombieTile(x, z);
+                CreateFloorTile(x, z);
                 break;
 
             default:
-                // Pour les caract�res non reconnus, on cr�e un plancher par d�faut
                 CreateFloorTile(x, z);
                 break;
             }
@@ -178,7 +185,7 @@ void GOMap::CreateFloorTile(int x, int z)
     std::string name = "Floor_" + std::to_string(x) + "_" + std::to_string(z);
     auto floor = AddNew<GOPlancher>(GridToWorldPosition(x, z));
     floor->SetPosition3D(GridToWorldPosition(x, z));
-    floor->SetScale({ 1.0f, 1.0f, 1.0f });
+    floor->SetScale({ 0.5f, 0.5f, 0.5f });
     floor->SetName(name);
     _tileMap[name] = floor; // Enregistrement dans la map
 }
@@ -239,7 +246,7 @@ void GOMap::CreateCourseurTile(int x, int z)
     courseur->SetScale({ 1.0f, 1.0f, 1.0f });
     courseur->SetName(name);
     courseur->SetRotationAngle(GetRandomRotationAngle());
-    _tileMap[name] = courseur;
+   // _tileMap[name] = courseur;
     _Enemies.push_back(courseur);
 }
 
@@ -253,7 +260,7 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
     patrouilleur->SetScale({ 0.1f, 0.1f, 0.1f });
     patrouilleur->SetName(name);
     patrouilleur->SetRotationAngle(GetRandomRotationAngle());
-    _tileMap[name] = patrouilleur;
+   // _tileMap[name] = patrouilleur;
     _Enemies.push_back(patrouilleur);
 }
 
@@ -275,7 +282,7 @@ void GOMap::CreateEclaireurTile(int x, int z)
     case 'j': eclaireur->SetRotationAngle(270.0f); break;
     }
 
-    _tileMap[name] = eclaireur;
+   // _tileMap[name] = eclaireur;
     _Enemies.push_back(eclaireur);
 }
 
@@ -289,7 +296,7 @@ void GOMap::CreateTouretteTile(int x, int z)
     tourette->SetScale({ 0.1f, 0.1f, 0.1f });
     tourette->SetName(name);
     tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
-    _tileMap[name] = tourette;
+   // _tileMap[name] = tourette;
     _Enemies.push_back(tourette);
 }
 
@@ -303,7 +310,7 @@ void GOMap::CreateZombieTile(int x, int z)
     zombie->SetScale({ 1.0f, 1.0f, 1.0f });
     zombie->SetName(name);
     zombie->SetRotationAngle(GetRandomRotationAngle());
-    _tileMap[name] = zombie;
+   // _tileMap[name] = zombie;
     _Enemies.push_back(zombie);
 }
 
@@ -339,20 +346,21 @@ std::shared_ptr<GO3DModel> GOMap::GetTileAt(int x, int z) const
     if (x < 0 || x >= _width || z < 0 || z >= _height)
         return nullptr;
 
-    // Génère la clé selon le type de tuile
-    std::string prefix;
-    switch (_levelData[z][x]) {
-    case '.': prefix = "Floor"; break;
-    case '=': prefix = "Wall"; break;
-    case 's': prefix = "Start"; break;
-    case 'f': prefix = "Exit"; break;
-    default: return nullptr;
-    }
-
-    std::string key = prefix + "_" + std::to_string(x) + "_" + std::to_string(z);
+    std::string key = "Floor_" + std::to_string(x) + "_" + std::to_string(z);
     auto it = _tileMap.find(key);
-    return (it != _tileMap.end()) ? it->second : nullptr;
+    if (it != _tileMap.end()) return it->second;
+
+    key = "Start_" + std::to_string(x) + "_" + std::to_string(z);
+    it = _tileMap.find(key);
+    if (it != _tileMap.end()) return it->second;
+
+    key = "Exit_" + std::to_string(x) + "_" + std::to_string(z);
+    it = _tileMap.find(key);
+    if (it != _tileMap.end()) return it->second;
+
+    return nullptr;
 }
+
 
 void GOMap::HighlightMovableTiles()
 {
