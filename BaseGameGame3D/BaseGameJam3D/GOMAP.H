@@ -25,8 +25,7 @@ namespace LE
         std::unordered_map<char, std::string> _texturePaths;
 
         // Dimensions du niveau
-        int _width = 0;
-        int _height = 0;
+
 
         // �l�ments du niveau
         std::vector<std::string> _levelData;
@@ -36,6 +35,9 @@ namespace LE
     public:
         GOMap(const std::string& InMapFileName, const std::string& InLevelName);
         virtual ~GOMap();
+
+        int _width = 0;
+        int _height = 0;
 
         virtual void Load() override;
         virtual void Unload() override;

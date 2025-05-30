@@ -175,11 +175,6 @@ void GOMap::Create3DLevel()
     LOG("Création du niveau 3D termin�e.", TLevel::eINFO);
 }
 
-
-// --------------------------------
-// IL SEMBLE AVOIR UN PROBLME AVEC LES SET COMME SCALE ET ROTATION
-// ---------------------------------
-
 void GOMap::CreateFloorTile(int x, int z)
 {
     std::string name = "Floor_" + std::to_string(x) + "_" + std::to_string(z);
@@ -243,9 +238,11 @@ void GOMap::CreateCourseurTile(int x, int z)
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     courseur->SetPosition3D(pos);
-    courseur->SetScale({ 1.0f, 1.0f, 1.0f });
+    courseur->SetScale({ 2.0f, 2.0f, 2.0f });
     courseur->SetName(name);
     courseur->SetRotationAngle(GetRandomRotationAngle());
+    courseur->SetMap(std::dynamic_pointer_cast<GOMap>(shared_from_this()));
+
    // _tileMap[name] = courseur;
     _Enemies.push_back(courseur);
 }
@@ -293,7 +290,7 @@ void GOMap::CreateTouretteTile(int x, int z)
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     tourette->SetPosition3D(pos);
-    tourette->SetScale({ 0.1f, 0.1f, 0.1f });
+    tourette->SetScale({ 0.2f, 0.2f, 0.2f });
     tourette->SetName(name);
     tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
    // _tileMap[name] = tourette;

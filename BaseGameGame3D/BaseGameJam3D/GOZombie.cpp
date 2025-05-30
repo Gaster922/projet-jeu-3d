@@ -74,13 +74,13 @@ Vector3 LE::GOZombie::GetNextPositionFromRotation(const Vector3& currentPos)
         newPos.z += 1.0f;
     }
     else if (angle == 90.0f) { // Est  
-        newPos.x -= 1.0f;
+        newPos.x += 1.0f;
     }
     else if (angle == 180.0f) { // Sud
         newPos.z -= 1.0f;
     }
     else if (angle == 270.0f) { // Ouest
-        newPos.x += 1.0f;
+        newPos.x -= 1.0f;
     }
 
     return newPos;
