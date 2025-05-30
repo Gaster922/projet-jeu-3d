@@ -25,21 +25,25 @@ void LE::GOGameDirector::HandlePlayerInput()
 
 		case KEY_A:
 			_Player->MoveLeft();
+			_Player->SetRotationAngle(90.0f);
 			EndTurn();
 			break;
 		
 		case KEY_D:
 			_Player->MoveRight();
+			_Player->SetRotationAngle(270.0f);
 			EndTurn();
 			break;
 
 		case KEY_W: 
 			_Player->MoveForward();
+			_Player->SetRotationAngle(0);
 			EndTurn();
 			break;
 
 		case KEY_S: 
 			_Player->MoveBackward();
+			_Player->SetRotationAngle(180.0f);
 			EndTurn();
 			break;
 	}
