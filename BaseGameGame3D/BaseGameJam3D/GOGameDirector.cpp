@@ -6,7 +6,6 @@ LE::GOGameDirector::GOGameDirector()
 	_CurrentTurn = 0;
 	_CurrentState = GameState::PLAYER_TURN;
 	_Enemies.clear();
-	_MaxTurns = 100;
 }
 
 bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
@@ -107,6 +106,7 @@ void LE::GOGameDirector::PreUpdate()
 				_Enemies.push_back(enemy);
 			}
 			
+			_MaxTurns = (_Map->_width + _Map->_height) * 2;
 		_Initialized = true;
 		}
 	}
