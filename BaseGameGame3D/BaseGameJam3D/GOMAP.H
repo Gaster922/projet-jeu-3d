@@ -58,6 +58,12 @@ namespace LE
             return _levelData[z][x] == '=';
         }
 
+        std::shared_ptr<GO3DModel> GetTileAt(int x, int z) const;
+        std::shared_ptr<GO3DModel> GetTileAt(const Vector2& gridPos) const {
+            return GetTileAt(static_cast<int>(gridPos.x), static_cast<int>(gridPos.y));
+        }
+        void HighlightMovableTiles();
+
     private:
         void LoadLevelFromFile();
         void Create3DLevel();
@@ -75,5 +81,6 @@ namespace LE
 
 		std::shared_ptr<GOPlayer> _Player;
 	    std::vector<std::shared_ptr<GOEnnemi>> _Enemies;
+        std::unordered_map<std::string, std::shared_ptr<GO3DModel>> _tileMap;
     };
 }

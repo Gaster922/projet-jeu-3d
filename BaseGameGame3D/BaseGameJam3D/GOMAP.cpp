@@ -175,132 +175,136 @@ void GOMap::Create3DLevel()
 
 void GOMap::CreateFloorTile(int x, int z)
 {
+    std::string name = "Floor_" + std::to_string(x) + "_" + std::to_string(z);
     auto floor = AddNew<GOPlancher>(GridToWorldPosition(x, z));
-    //floor->Load();
     floor->SetPosition3D(GridToWorldPosition(x, z));
     floor->SetScale({ 1.0f, 1.0f, 1.0f });
-    floor->SetName("Floor_" + std::to_string(x) + "_" + std::to_string(z));
+    floor->SetName(name);
+    _tileMap[name] = floor; // Enregistrement dans la map
 }
 
 void GOMap::CreateWallTile(int x, int z)
 {
+    std::string name = "Wall_" + std::to_string(x) + "_" + std::to_string(z);
     auto wall = AddNew<GOMur>(GridToWorldPosition(x, z));
-    //wall->Load();
+
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.1f; 
+    pos.y += 0.1f;
     wall->SetPosition3D(pos);
     wall->SetScale({ 1.f, 1.0f, 1.0f });
-    wall->SetName("Wall_" + std::to_string(x) + "_" + std::to_string(z));
-    
-    bool wallLeft = (x > 0) && (_levelData[z][x-1] == '=');
-    bool wallRight = (x < _width-1) && (_levelData[z][x+1] == '=');
-    bool wallUp = (z > 0) && (_levelData[z-1][x] == '=');
-    bool wallDown = (z < _height-1) && (_levelData[z+1][x] == '=');
-    
+    wall->SetName(name);
+    _tileMap[name] = wall; // Enregistrement dans la map
+
+    // Logique d'orientation des murs
+    bool wallLeft = (x > 0) && (_levelData[z][x - 1] == '=');
+    bool wallRight = (x < _width - 1) && (_levelData[z][x + 1] == '=');
+    bool wallUp = (z > 0) && (_levelData[z - 1][x] == '=');
+    bool wallDown = (z < _height - 1) && (_levelData[z + 1][x] == '=');
+
     if (wallUp || wallDown) {
         wall->SetRotationAngle(90.0f);
-        wall->SetRotationAxis({ 0.0f, 90.0f, 0.0f }); 
+        wall->SetRotationAxis({ 0.0f, 90.0f, 0.0f });
     }
 }
 
 void GOMap::CreateStartTile(int x, int z)
 {
+    std::string name = "Start_" + std::to_string(x) + "_" + std::to_string(z);
     auto start = AddNew<GOCaseDepart>(GridToWorldPosition(x, z));
-    //start->Load();
     start->SetPosition3D(GridToWorldPosition(x, z));
     start->SetScale({ 1.0f, 1.0f, 1.0f });
-    start->SetName("Start_" + std::to_string(x) + "_" + std::to_string(z));
+    start->SetName(name);
+    _tileMap[name] = start;
 }
 
 void GOMap::CreateExitTile(int x, int z)
 {
+    std::string name = "Exit_" + std::to_string(x) + "_" + std::to_string(z);
     auto exit = AddNew<GOCaseArrivee>(GridToWorldPosition(x, z));
-    //exit->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.1f; 
+    pos.y += 0.1f;
     exit->SetPosition3D(pos);
     exit->SetScale({ 1.0f, 1.0f, 1.0f });
-    exit->SetName("Exit_" + std::to_string(x) + "_" + std::to_string(z));
+    exit->SetName(name);
+    _tileMap[name] = exit;
 }
 
-void GOMap::CreateCourseurTile(int x, int z) {
+void GOMap::CreateCourseurTile(int x, int z)
+{
+    std::string name = "Courseur_" + std::to_string(x) + "_" + std::to_string(z);
     auto courseur = AddNew<GOCourseur>(GridToWorldPosition(x, z));
-    //courseur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     courseur->SetPosition3D(pos);
     courseur->SetScale({ 1.0f, 1.0f, 1.0f });
-    courseur->SetName("Courseur_" + std::to_string(x) + "_" + std::to_string(z));
+    courseur->SetName(name);
     courseur->SetRotationAngle(GetRandomRotationAngle());
-	_Enemies.push_back(courseur);
+    _tileMap[name] = courseur;
+    _Enemies.push_back(courseur);
 }
 
 void GOMap::CreatePatrouilleurTile(int x, int z)
 {
+    std::string name = "Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z);
     auto patrouilleur = AddNew<GOPatrouilleur>(GridToWorldPosition(x, z));
-    //patrouilleur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     patrouilleur->SetPosition3D(pos);
-    patrouilleur->SetScale({ 0.1f,  0.1f,  0.1f });
-    patrouilleur->SetName("Patrouilleur_" + std::to_string(x) + "_" + std::to_string(z));
+    patrouilleur->SetScale({ 0.1f, 0.1f, 0.1f });
+    patrouilleur->SetName(name);
     patrouilleur->SetRotationAngle(GetRandomRotationAngle());
-	_Enemies.push_back(patrouilleur);
+    _tileMap[name] = patrouilleur;
+    _Enemies.push_back(patrouilleur);
 }
 
 void GOMap::CreateEclaireurTile(int x, int z)
 {
+    std::string name = "Eclaireur_" + std::to_string(x) + "_" + std::to_string(z);
     auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z));
-    //eclaireur->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     eclaireur->SetPosition3D(pos);
-    eclaireur->SetScale({ 0.1f,  0.1f, 0.1f });
-    eclaireur->SetName("Eclaireur_" + std::to_string(x) + "_" + std::to_string(z));
+    eclaireur->SetScale({ 0.1f, 0.1f, 0.1f });
+    eclaireur->SetName(name);
 
     char tileChar = _levelData[z][x];
-
     switch (tileChar) {
-    case 'i': 
-        eclaireur->SetRotationAngle(0.0f);
-        break;
-    case 'l': 
-        eclaireur->SetRotationAngle(90.0f);
-        break;
-    case 'k': 
-        eclaireur->SetRotationAngle(180.0f);
-        break;
-    case 'j': 
-        eclaireur->SetRotationAngle(270.0f);
-        break;
+    case 'i': eclaireur->SetRotationAngle(0.0f); break;
+    case 'l': eclaireur->SetRotationAngle(90.0f); break;
+    case 'k': eclaireur->SetRotationAngle(180.0f); break;
+    case 'j': eclaireur->SetRotationAngle(270.0f); break;
     }
-	_Enemies.push_back(eclaireur);
+
+    _tileMap[name] = eclaireur;
+    _Enemies.push_back(eclaireur);
 }
 
 void GOMap::CreateTouretteTile(int x, int z)
 {
+    std::string name = "Tourette_" + std::to_string(x) + "_" + std::to_string(z);
     auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z));
-    //tourette->Load();
     Vector3 pos = GridToWorldPosition(x, z);
-    pos.y += 0.1f; 
-    tourette->SetScale({ 0.1f, 0.1f, 0.1f });
+    pos.y += 0.1f;
     tourette->SetPosition3D(pos);
-    tourette->SetName("Tourette_" + std::to_string(x) + "_" + std::to_string(z));
+    tourette->SetScale({ 0.1f, 0.1f, 0.1f });
+    tourette->SetName(name);
     tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
-	_Enemies.push_back(tourette);
+    _tileMap[name] = tourette;
+    _Enemies.push_back(tourette);
 }
 
 void GOMap::CreateZombieTile(int x, int z)
 {
+    std::string name = "Zombie_" + std::to_string(x) + "_" + std::to_string(z);
     auto zombie = AddNew<GOZombie>(GridToWorldPosition(x, z));
-    //zombie->Load();
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     zombie->SetPosition3D(pos);
     zombie->SetScale({ 1.0f, 1.0f, 1.0f });
-    zombie->SetName("Zombie_" + std::to_string(x) + "_" + std::to_string(z));
+    zombie->SetName(name);
     zombie->SetRotationAngle(GetRandomRotationAngle());
-	_Enemies.push_back(zombie);
+    _tileMap[name] = zombie;
+    _Enemies.push_back(zombie);
 }
 
 Vector3 GOMap::GridToWorldPosition(int x, int z) const
@@ -329,3 +333,54 @@ float GOMap::GetRandomRotationAngle() {
     default: return 0.0f;   
     }
 }
+
+std::shared_ptr<GO3DModel> GOMap::GetTileAt(int x, int z) const
+{
+    if (x < 0 || x >= _width || z < 0 || z >= _height)
+        return nullptr;
+
+    // Génère la clé selon le type de tuile
+    std::string prefix;
+    switch (_levelData[z][x]) {
+    case '.': prefix = "Floor"; break;
+    case '=': prefix = "Wall"; break;
+    case 's': prefix = "Start"; break;
+    case 'f': prefix = "Exit"; break;
+    default: return nullptr;
+    }
+
+    std::string key = prefix + "_" + std::to_string(x) + "_" + std::to_string(z);
+    auto it = _tileMap.find(key);
+    return (it != _tileMap.end()) ? it->second : nullptr;
+}
+
+void GOMap::HighlightMovableTiles()
+{
+    if (!_Player) return;
+
+    Vector2 gridPos = WorldToGridPosition(_Player->GetPosition3D());
+    int x = static_cast<int>(gridPos.x);
+    int z = static_cast<int>(gridPos.y);
+
+    std::vector<std::pair<int, int>> directions = {
+        { 0, -1 }, // haut
+        { 0, 1 },  // bas
+        { -1, 0 }, // gauche
+        { 1, 0 }   // droite
+    };
+
+    for (auto& dir : directions)
+    {
+        int nx = x + dir.first;
+        int nz = z + dir.second;
+
+        if (!IsWallAt(nx, nz)) {
+            auto tile = GetTileAt(nx, nz);
+            if (tile) {
+                tile->SetColor(BLUE); 
+            }
+        }
+    }
+}
+
+
