@@ -63,6 +63,7 @@ namespace LE
             return GetTileAt(static_cast<int>(gridPos.x), static_cast<int>(gridPos.y));
         }
         void HighlightMovableTiles();
+        void ResetTileColors();
 
     private:
         void LoadLevelFromFile();

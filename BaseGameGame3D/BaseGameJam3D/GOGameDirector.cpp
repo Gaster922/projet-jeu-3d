@@ -33,6 +33,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 	if (_CurrentState != GameState::PLAYER_TURN) return;
 
 	Vector3 currentPosition = _Player->GetPosition3D();
+	_Map->ResetTileColors();
 	_Map->HighlightMovableTiles();
 	Vector3 newPosition = currentPosition;
 	bool shouldMove = false;

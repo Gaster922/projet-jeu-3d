@@ -374,13 +374,42 @@ void GOMap::HighlightMovableTiles()
         int nx = x + dir.first;
         int nz = z + dir.second;
 
-        if (!IsWallAt(nx, nz)) {
-            auto tile = GetTileAt(nx, nz);
-            if (tile) {
-                tile->SetColor(BLUE); 
+        if (nx < 0 || nx >= _width || nz < 0 || nz >= _height)
+            continue;
+
+        if (_levelData[nz][nx] == '=')
+            continue;
+
+        bool isOccupiedByEnemy = false;
+        for (const auto& enemy : _Enemies)
+        {
+            Vector2 enemyPos = WorldToGridPosition(enemy->GetPosition3D());
+            if ((int)enemyPos.x == nx && (int)enemyPos.y == nz) {
+                isOccupiedByEnemy = true;
+                break;
             }
+        }
+
+        auto tile = GetTileAt(nx, nz);
+        if (tile)
+        {
+            if (isOccupiedByEnemy)
+                tile->SetColor(RED);    
+            else
+                tile->SetColor(YELLOW);
         }
     }
 }
+
+void GOMap::ResetTileColors()
+{
+    for (auto& pair : _tileMap)
+    {
+        if (pair.second) {
+            pair.second->SetColor(WHITE);
+        }
+    }
+}
+
 
 
