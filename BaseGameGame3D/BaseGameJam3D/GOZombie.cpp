@@ -54,11 +54,9 @@ bool LE::GOZombie::IsPositionFree(const Vector3& position)
 
 float LE::GOZombie::GetRandomRotationAngle()
 {
-    static std::random_device rd;
-    static std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(0, 3);
+    int randomChoice = GetRandomValue(0, 3);
 
-    switch (dis(gen)) {
+    switch (randomChoice) {
     case 0: return 0.0f;    // Nord
     case 1: return 90.0f;   // Est
     case 2: return 180.0f;  // Sud
