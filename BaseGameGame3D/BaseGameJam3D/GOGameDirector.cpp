@@ -13,17 +13,14 @@ bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
 {
 	if (!_Map) return false;
 
-	// Convertir la position du monde en coordonn�es de grille
-	// En supposant que la grille commence � (0,0) et que chaque case fait 1 unit�
+	
 	int gridX = static_cast<int>(position.x + _Map->GetWidth() / 2.0f - 0.5f);
 	int gridZ = static_cast<int>(position.z + _Map->GetHeight() / 2.0f - 0.5f);
 
-	// V�rifier les limites de la grille
 	if (gridX < 0 || gridX >= _Map->GetWidth() || gridZ < 0 || gridZ >= _Map->GetHeight()) {
-		return true; // Consid�rer les positions hors limites comme des murs
+		return true;
 	}
 
-	// V�rifier si c'est un mur dans les donn�es de niveau
 	return _Map->IsWallAt(gridX, gridZ);
 }
 
@@ -81,7 +78,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 
 	}
 
-	// Ne terminer le tour que si le joueur a effectivement boug�
 	if (shouldMove) {
 		EndTurn();
 	}
@@ -150,8 +146,18 @@ void LE::GOGameDirector::CheckIfGameOver()
 
 void LE::GOGameDirector::EnnemyTurn()
 {
-	// TODO : ENNEMY LOGIC
-	_CurrentState = GameState::PLAYER_TURN;
+	
+		for (auto& enemy : _Enemies) {
+			if (enemy) {
+				enemy->ExecuteTurn();
+			}
+		}
+
+		
+		CheckCollisions();
+
+		_CurrentState = GameState::PLAYER_TURN;
+	
 }
 
 bool IsSamePosition(const Vector3& a, const Vector3& b) {
