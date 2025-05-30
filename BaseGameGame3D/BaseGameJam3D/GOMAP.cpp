@@ -366,9 +366,23 @@ void GOMap::HighlightMovableTiles()
 {
     if (!_Player) return;
 
-    Vector2 gridPos = WorldToGridPosition(_Player->GetPosition3D());
-    int x = static_cast<int>(gridPos.x);
-    int z = static_cast<int>(gridPos.y);
+    // 1. Marquer toutes les cases ennemies en violet
+    for (const auto& enemy : _Enemies)
+    {
+        Vector2 gridPos = WorldToGridPosition(enemy->GetPosition3D());
+        int ex = static_cast<int>(gridPos.x);
+        int ez = static_cast<int>(gridPos.y);
+
+        auto tile = GetTileAt(ex, ez);
+        if (tile) {
+            tile->SetColor(RED); 
+        }
+    }
+
+    // 2. Colorier les cases autour du joueur (déplacement possible)
+    Vector2 playerGrid = WorldToGridPosition(_Player->GetPosition3D());
+    int px = static_cast<int>(playerGrid.x);
+    int pz = static_cast<int>(playerGrid.y);
 
     std::vector<std::pair<int, int>> directions = {
         { 0, -1 }, // haut
@@ -377,10 +391,10 @@ void GOMap::HighlightMovableTiles()
         { 1, 0 }   // droite
     };
 
-    for (auto& dir : directions)
+    for (const auto& dir : directions)
     {
-        int nx = x + dir.first;
-        int nz = z + dir.second;
+        int nx = px + dir.first;
+        int nz = pz + dir.second;
 
         if (nx < 0 || nx >= _width || nz < 0 || nz >= _height)
             continue;
@@ -388,12 +402,12 @@ void GOMap::HighlightMovableTiles()
         if (_levelData[nz][nx] == '=')
             continue;
 
-        bool isOccupiedByEnemy = false;
+        bool occupied = false;
         for (const auto& enemy : _Enemies)
         {
             Vector2 enemyPos = WorldToGridPosition(enemy->GetPosition3D());
             if ((int)enemyPos.x == nx && (int)enemyPos.y == nz) {
-                isOccupiedByEnemy = true;
+                occupied = true;
                 break;
             }
         }
@@ -401,13 +415,14 @@ void GOMap::HighlightMovableTiles()
         auto tile = GetTileAt(nx, nz);
         if (tile)
         {
-            if (isOccupiedByEnemy)
-                tile->SetColor(RED);    
+            if (occupied)
+                tile->SetColor(Color{ 128, 0, 255, 255 }); // Violet
             else
-                tile->SetColor(YELLOW);
+                tile->SetColor(BLUE);
         }
     }
 }
+
 
 void GOMap::ResetTileColors()
 {
