@@ -48,7 +48,8 @@ namespace LE
 			std::vector<shared_ptr<GOEnnemi>> _Enemies;
 			std::shared_ptr<GOMap> _Map;
 			//std::vector<shared_ptr<GameObject>> _Lasers;
-
+			std::vector<std::shared_ptr<GameObject>> _movementTiles; 
+			void UpdateMovementTiles(); 
 			void ShowMouvementCursors();
 			void ShowAttackCursors();
 			void HideAllCursors();

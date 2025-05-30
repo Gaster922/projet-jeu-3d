@@ -33,6 +33,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 	if (_CurrentState != GameState::PLAYER_TURN) return;
 
 	Vector3 currentPosition = _Player->GetPosition3D();
+	_Map->HighlightMovableTiles();
 	Vector3 newPosition = currentPosition;
 	bool shouldMove = false;
 
@@ -80,6 +81,7 @@ void LE::GOGameDirector::HandlePlayerInput()
 				shouldMove = true;
 			}
 			break;
+
 	}
 
 	// Ne terminer le tour que si le joueur a effectivement bougé
@@ -105,7 +107,6 @@ void LE::GOGameDirector::PreUpdate()
 {
 	if (!_Initialized) {
 		if (_Map) {
-			//std::cout<<_Map.
 			_Player = _Map->GetPlayer();
 			
 			auto enemies = _Map->GetEnemies();
