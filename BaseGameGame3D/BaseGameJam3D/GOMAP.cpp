@@ -189,7 +189,7 @@ void GOMap::CreateWallTile(int x, int z)
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f; 
     wall->SetPosition3D(pos);
-    wall->SetScale({ 1.0f, 1.0f, 1.0f });
+    wall->SetScale({ 1.f, 1.0f, 1.0f });
     wall->SetName("Wall_" + std::to_string(x) + "_" + std::to_string(z));
     
     bool wallLeft = (x > 0) && (_levelData[z][x-1] == '=');

@@ -9,10 +9,32 @@ LE::GOGameDirector::GOGameDirector()
 	_MaxTurns = 100;
 }
 
+bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
+{
+	if (!_Map) return false;
+
+	// Convertir la position du monde en coordonnées de grille
+	// En supposant que la grille commence à (0,0) et que chaque case fait 1 unité
+	int gridX = static_cast<int>(position.x + _Map->GetWidth() / 2.0f - 0.5f);
+	int gridZ = static_cast<int>(position.z + _Map->GetHeight() / 2.0f - 0.5f);
+
+	// Vérifier les limites de la grille
+	if (gridX < 0 || gridX >= _Map->GetWidth() || gridZ < 0 || gridZ >= _Map->GetHeight()) {
+		return true; // Considérer les positions hors limites comme des murs
+	}
+
+	// Vérifier si c'est un mur dans les données de niveau
+	return _Map->IsWallAt(gridX, gridZ);
+}
+
 
 void LE::GOGameDirector::HandlePlayerInput()
 {
 	if (_CurrentState != GameState::PLAYER_TURN) return;
+
+	Vector3 currentPosition = _Player->GetPosition3D();
+	Vector3 newPosition = currentPosition;
+	bool shouldMove = false;
 
 	switch (GetKeyPressed()) {
 		case KEY_K:
@@ -24,24 +46,41 @@ void LE::GOGameDirector::HandlePlayerInput()
 			break;
 
 		case KEY_A:
-			_Player->MoveLeft();
-			EndTurn();
+			newPosition = { currentPosition.x + 1.f, currentPosition.y, currentPosition.z };
+			if (!IsWallAtPosition(newPosition)) {
+				_Player->MoveLeft();
+				shouldMove = true;
+			}
 			break;
-		
+
 		case KEY_D:
-			_Player->MoveRight();
-			EndTurn();
+			newPosition = { currentPosition.x - 1.f, currentPosition.y, currentPosition.z };
+			if (!IsWallAtPosition(newPosition)) {
+				_Player->MoveRight();
+				shouldMove = true;
+			}
 			break;
 
-		case KEY_W: 
-			_Player->MoveForward();
-			EndTurn();
+		case KEY_W:
+			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z + 1.f };
+			if (!IsWallAtPosition(newPosition)) {
+				_Player->MoveForward();
+				shouldMove = true;
+			}
 			break;
 
-		case KEY_S: 
-			_Player->MoveBackward();
-			EndTurn();
+		case KEY_S:
+			newPosition = { currentPosition.x, currentPosition.y, currentPosition.z - 1.f };
+			if (!IsWallAtPosition(newPosition)) {
+				_Player->MoveBackward();
+				shouldMove = true;
+			}
 			break;
+	}
+
+	// Ne terminer le tour que si le joueur a effectivement bougé
+	if (shouldMove) {
+		EndTurn();
 	}
 }
 

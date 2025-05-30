@@ -49,6 +49,15 @@ namespace LE
         Vector3 GridToWorldPosition(int x, int z) const;
         Vector2 WorldToGridPosition(const Vector3& position) const;
 
+        int GetWidth() const { return _width; }
+        int GetHeight() const { return _height; }
+        bool IsWallAt(int x, int z) const
+        {
+            if (x < 0 || x >= _width || z < 0 || z >= _height)
+                return true;
+            return _levelData[z][x] == '=';
+        }
+
     private:
         void LoadLevelFromFile();
         void Create3DLevel();

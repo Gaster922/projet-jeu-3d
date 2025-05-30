@@ -36,8 +36,9 @@ namespace LE
 			void EnnemyTurn();
 			void ResetGame();
 			void CheckCollisions();
+			bool IsWallAtPosition(const Vector3& position);
 
-			GameState _CurrentState;;
+			GameState _CurrentState;
 
 			int _CurrentTurn = 0;
 			int _MaxTurns = 100;

@@ -143,6 +143,7 @@ int main()
     gameOverRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Retour", [engine]() {
 		engine->SwitchScene("MenuScene");
 
+
 		}, "ReturnToMenuButton");
 
 
@@ -182,6 +183,9 @@ int main()
             if (engine->GetCurrentActiveSceneName() == "GamePlayScene")
             {
                 engine->SetActiveCamera(cam);
+            }
+            else {
+				engine->SetActiveCamera(nullptr);
             }
         }
     );
