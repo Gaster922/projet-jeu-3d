@@ -124,7 +124,7 @@ void GOMap::Create3DLevel()
             case 's': 
                 CreateStartTile(x, z);
 				_Player = AddNew<GOPlayer>(GridToWorldPosition(x, z));
-				//_Player->Load();
+				_Player->SetRotationAngle(90.0f);
                 break;
 
             case 'f': 
