@@ -310,6 +310,9 @@ void GOMap::CreateZombieTile(int x, int z)
     zombie->SetScale({ 1.0f, 1.0f, 1.0f });
     zombie->SetName(name);
     zombie->SetRotationAngle(GetRandomRotationAngle());
+
+    zombie->SetMap(std::dynamic_pointer_cast<GOMap>(shared_from_this()));
+
    // _tileMap[name] = zombie;
     _Enemies.push_back(zombie);
 }
