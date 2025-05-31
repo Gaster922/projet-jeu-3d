@@ -20,6 +20,10 @@ namespace LE
 				GAME_OVER_LOSE
 			};
 
+			static bool _LastGameWon;
+			static int _LastTurnCount;
+			static int _LastMaxTurns;
+
 			GOGameDirector();
 
 			void SetMap(std::shared_ptr<GOMap> map) { _Map = map; }

@@ -1,6 +1,10 @@
 #include "GOGameDirector.h"
 #include <iostream>
 
+bool LE::GOGameDirector::_LastGameWon = false;
+int LE::GOGameDirector::_LastTurnCount = 0;
+int LE::GOGameDirector::_LastMaxTurns = 0;
+
 LE::GOGameDirector::GOGameDirector()
 {
 	ResetGame();
@@ -36,6 +40,11 @@ void LE::GOGameDirector::HandlePlayerInput()
 	switch (GetKeyPressed()) {
 		case KEY_K:
 			_CurrentState = GameState::GAME_OVER_LOSE;
+			break;
+
+		// DEBUG TEMPORAIRE POUR WIN!!!
+		case KEY_L:
+			_CurrentState = GameState::GAME_OVER_WIN;
 			break;
 
 		case KEY_P:
@@ -130,16 +139,23 @@ void LE::GOGameDirector::CheckIfGameOver()
 {
 	if (_CurrentState == GameState::GAME_OVER_LOSE)
 	{
-		// TODO : RESET LA GAME
+		_LastGameWon = false;
+		_LastTurnCount = _CurrentTurn;
+		_LastMaxTurns = _MaxTurns;
+
 		SendCommand([](LE::Engine& engine) {
 			engine.SwitchScene("GameOverScene");
-		});
+			});
 	}
 	else if (_CurrentState == GameState::GAME_OVER_WIN)
 	{
+		_LastGameWon = true;
+		_LastTurnCount = _CurrentTurn;
+		_LastMaxTurns = _MaxTurns;
+
 		SendCommand([](LE::Engine& engine) {
 			engine.SwitchScene("GameOverScene");
-		});
+			});
 	}
 }
 
