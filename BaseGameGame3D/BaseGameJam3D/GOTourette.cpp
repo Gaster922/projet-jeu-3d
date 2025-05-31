@@ -38,108 +38,47 @@ bool LE::GOTourette::IsSamePosition(const Vector3& a, const Vector3& b) {
 	return a.x == b.x && a.z == b.z;
 }
 
-// x : left right
-// z : up down
-/*
-bool LE::GOTourette::IsPlayerInSight()
+bool LE::GOTourette::_canSeePlayer(float angle)
 {
-	if (_Map) {
-		Vector3 playerPosition = _Map->GetPlayer()->GetPosition3D();
-		Vector3 turretPosition = GetPosition3D();
-		float rotationAngle = GetRotationAngle();
-		int mapWidth = _Map->GetWidth();
-		int mapHeight = _Map->GetHeight();
+	auto player = _Map->GetPlayer();
+    if (!_Map || !player) return false;
 
-		switch (int(rotationAngle)) {
-			case 0:
-				for (float z = turretPosition.z; z < _Map->GetHeight(); z++) {
-					if (IsWallAtPosition({ turretPosition.x, 0, z })) {
-						return false;
-					}
-					else if (IsSamePosition({ turretPosition.x, 0, z }, { playerPosition.x, 0, playerPosition.z })) {
-						return true;
-					}
-				}
-		}
-	}
+    Vector3 pos = GetPosition3D();
+    Vector3 dir = { 0, 0, 0 };
 
-	return false;
+	if (angle == 0.0f)       dir = { 0, 0, 1 };   // Sud
+	else if (angle == 90.0f) dir = { 1, 0, 0 };   // Est
+	else if (angle == 180.0f)dir = { 0, 0, -1 };  // Nord
+	else if (angle == 270.0f)dir = { -1, 0, 0 };  // Ouest
+
+
+    Vector3 checkPos = pos;
+    Vector3 playerPos = player->GetPosition3D();
+
+    // Regarde dans la direction jusqu'à rencontrer un mur
+    while (!IsWallAtPosition(checkPos)) {
+        if (IsSamePosition(playerPos, checkPos)) {
+            return true;
+        }
+
+        checkPos.x += dir.x;
+        checkPos.z += dir.z;
+    }
+
+    return false;
 }
-*/
 
 Vector3 LE::GOTourette::_getDirectionVector() const
 {
 	switch (int(GetRotationAngle())) {
-	case 0: return Vector3{ 0.0f, 0.0f, 1.0f };
-	case 90: return Vector3{ -1.0f, 0.0f, 0.0f };
-	case 180: return Vector3{ 0.0f, 0.0f, -1.0f };
-	case 270: return Vector3{ 1.0f, 0.0f, 0.0f };
-	default: return Vector3{ 0.0f, 0.0f, 1.0f };
+	case 0:   return Vector3{ 0.0f, 0.0f, 1.0f };   // Sud
+	case 90:  return Vector3{ 1.0f, 0.0f, 0.0f };   // Est
+	case 180: return Vector3{ 0.0f, 0.0f, -1.0f };  // Nord
+	case 270: return Vector3{ -1.0f, 0.0f, 0.0f };  // Ouest
+	default:  return Vector3{ 0.0f, 0.0f, 1.0f };   // Par défaut : Sud
 	}
 }
 
-bool LE::GOTourette::_canSeePlayer(float direction)
-{
-	if (!_Map) return false;
-
-	auto player = _Map->GetPlayer();
-	if (!player) return false;
-
-	Vector3 myPos = GetPosition3D();
-	Vector3 playerPos = player->GetPosition3D();
-	Vector3 directionVector = _getDirectionVector();
-	float angle = GetRotationAngle();
-
-	bool inLine = false;
-
-	if (direction == 0.f || direction == 180.f) {
-		if (std::abs(myPos.x - playerPos.x) < 0.1f) {
-			float diff = playerPos.z - myPos.z;
-			inLine = (direction == 0.f && diff > 0) || (direction == 180.f && diff < 0);
-		}
-	}
-	else {
-		if (std::abs(myPos.z - playerPos.z) < 0.1f) {
-			float diff = playerPos.x - myPos.x;
-			inLine = (direction == 90.f && diff < 0) || (direction == 270.f && diff > 0);
-		}
-	}
-
-	if (!inLine) return false;
-
-	Vector3 checkPos = myPos;
-	checkPos.x += directionVector.x;
-	checkPos.z += directionVector.z;
-
-	while (true) {
-		if (std::abs(checkPos.x - playerPos.x) < 0.1f &&
-			std::abs(checkPos.z - playerPos.z) < 0.1f) {
-			return true;
-		}
-
-		if (IsWallAtPosition(checkPos)) {
-			return false;
-		}
-
-		auto enemies = _Map->GetEnemies();
-		for (const auto& enemy : enemies) {
-			if (enemy.get() != this) {
-				Vector3 enemyPos = enemy->GetPosition3D();
-				if (std::abs(checkPos.x - enemyPos.x) < 0.1f &&
-					std::abs(checkPos.z - enemyPos.z) < 0.1f) {
-					return false;
-				}
-			}
-		}
-
-		checkPos.x += directionVector.x;
-		checkPos.z += directionVector.z;
-
-		if (std::abs(checkPos.x) > 50 || std::abs(checkPos.z) > 50) {
-			return false;
-		}
-	}
-}
 
 void LE::GOTourette::_fireLaser()
 {
@@ -207,28 +146,33 @@ void LE::GOTourette::_fireLaser()
 	}
 }
 
-void LE::GOTourette::ExecuteTurn()
+void LE::GOTourette::Rotate()
 {
-	if (!_canSeePlayer(GetRotationAngle())) {
-		if (_TurnClockWise)
-		{
-			float newAngle = GetRotationAngle() + 90.f;
-			if (newAngle >= 360.f) {
-				newAngle = 0.f;
-			}
-			SetRotationAngle(newAngle);
-		}
-		else
-		{
-			float newAngle = GetRotationAngle() - 90.f;
-			if (newAngle < 0.f) {
-				newAngle = 270.f;
-			}
-			SetRotationAngle(newAngle);
-		}
+	if (_TurnClockWise) {
+		float newAngle = GetRotationAngle() + 90.f;
+		if (newAngle >= 360.f) newAngle = 0.f;
+		SetRotationAngle(newAngle);
 	}
 	else {
-		_fireLaser();
-		cout << "Player in sight, turret does not turn." << endl;
+		float newAngle = GetRotationAngle() - 90.f;
+		if (newAngle < 0.f) newAngle = 270.f;
+		SetRotationAngle(newAngle);
 	}
+}
+
+
+
+void LE::GOTourette::ExecuteTurn()
+{
+    if (_ShouldFireLaser) {
+        _fireLaser();
+        _ShouldFireLaser = false;
+        return;
+    }
+
+	Rotate();
+
+    if (_canSeePlayer(GetRotationAngle())) {
+        _ShouldFireLaser = true;
+    }
 }
