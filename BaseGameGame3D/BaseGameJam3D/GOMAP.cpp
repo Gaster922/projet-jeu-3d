@@ -264,12 +264,18 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
 void GOMap::CreateEclaireurTile(int x, int z)
 {
     std::string name = "Eclaireur_" + std::to_string(x) + "_" + std::to_string(z);
-    auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z));
+
+    char direction = _levelData[z][x];
+
+
+    auto eclaireur = AddNew<GOEclaireur>(GridToWorldPosition(x, z), direction);
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     eclaireur->SetPosition3D(pos);
     eclaireur->SetScale({ 0.1f, 0.1f, 0.1f });
     eclaireur->SetName(name);
+    eclaireur->SetMap(std::dynamic_pointer_cast<GOMap>(shared_from_this()));
+
 
     char tileChar = _levelData[z][x];
     switch (tileChar) {
