@@ -390,7 +390,6 @@ std::shared_ptr<GO3DModel> GOMap::GetTileAt(int x, int z) const
 void GOMap::HighlightMovableTiles() {
     if (!_Player) return;
 
-    // 1. Marquer toutes les cases ennemies en rouge
     for (const auto& enemy : _Enemies) {
         Vector2 gridPos = WorldToGridPosition(enemy->GetPosition3D());
         int ex = static_cast<int>(gridPos.x);
@@ -401,7 +400,6 @@ void GOMap::HighlightMovableTiles() {
             tile->SetColor(RED);
         }
 
-        // 2. Marquer les zones de laser des éclaireurs
         if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
             if (eclaireur->ShouldFireLaser()) {
                 auto laserTiles = eclaireur->GetLaserAffectedTiles();
@@ -415,7 +413,6 @@ void GOMap::HighlightMovableTiles() {
             }
         }
 
-        // 3. Marquer les zones de laser des tourelles (nouveau code)
         if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
             if (tourette->ShouldFireLaser()) {
                 auto laserTiles = tourette->GetLaserAffectedTiles();
@@ -430,7 +427,6 @@ void GOMap::HighlightMovableTiles() {
         }
     }
 
-    // 4. Colorier les cases autour du joueur (déplacement possible)
     Vector2 playerGrid = WorldToGridPosition(_Player->GetPosition3D());
     int px = static_cast<int>(playerGrid.x);
     int pz = static_cast<int>(playerGrid.y);
@@ -463,10 +459,8 @@ void GOMap::HighlightMovableTiles() {
 
         auto tile = GetTileAt(nx, nz);
         if (tile) {
-            // Vérifier si la case est dans une zone de laser (éclaireur ou tourette)
             bool isLaserTile = false;
             for (const auto& enemy : _Enemies) {
-                // Vérification pour les éclaireurs
                 if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
                     if (eclaireur->ShouldFireLaser()) {
                         auto laserTiles = eclaireur->GetLaserAffectedTiles();
@@ -479,7 +473,6 @@ void GOMap::HighlightMovableTiles() {
                         }
                     }
                 }
-                // Vérification pour les tourelles (nouveau code)
                 if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
                     if (tourette->ShouldFireLaser()) {
                         auto laserTiles = tourette->GetLaserAffectedTiles();
@@ -496,15 +489,13 @@ void GOMap::HighlightMovableTiles() {
             }
 
             if (isLaserTile && !occupied) {
-                tile->SetColor(Color{ 128, 0, 128, 255 }); // Mauve
+                tile->SetColor(Color{ 128, 0, 128, 255 }); 
             }
             else if (isLaserTile) {
-                // Case laser mais occupée = reste rouge
                 tile->SetColor(RED);
             }
             else if (occupied) {
-                // Case occupée mais pas laser = violet
-                tile->SetColor(Color{ 128, 0, 255, 255 }); // Violet
+                tile->SetColor(Color{ 128, 0, 255, 255 }); 
             }
             else {
                 // Case libre = bleu
