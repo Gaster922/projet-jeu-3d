@@ -254,11 +254,13 @@ void GOMap::CreatePatrouilleurTile(int x, int z)
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     patrouilleur->SetPosition3D(pos);
-    patrouilleur->SetScale({ 0.1f, 0.1f, 0.1f });
+    patrouilleur->SetScale({ 1.0f, 1.0f, 1.0f });
     patrouilleur->SetName(name);
-    patrouilleur->SetRotationAngle(GetRandomRotationAngle());
-   // _tileMap[name] = patrouilleur;
+    float initialAngle = GetRandomPatrouilleurAngle();
+    patrouilleur->SetRotationAngle(initialAngle);
+    patrouilleur->SetMap(std::dynamic_pointer_cast<GOMap>(shared_from_this()));
     _Enemies.push_back(patrouilleur);
+    CreateFloorTile(x, z);
 }
 
 void GOMap::CreateEclaireurTile(int x, int z)
@@ -345,6 +347,18 @@ float GOMap::GetRandomRotationAngle() {
     case 3: return 270.0f;  // Ouest
     default: return 0.0f;   
     }
+}
+
+float GOMap::GetRandomPatrouilleurAngle()
+{
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dis(0, 1);
+
+    if (dis(gen) == 0)
+        return 0.0f;    // Nord
+    else
+        return 180.0f;  // Sud
 }
 
 std::shared_ptr<GO3DModel> GOMap::GetTileAt(int x, int z) const
