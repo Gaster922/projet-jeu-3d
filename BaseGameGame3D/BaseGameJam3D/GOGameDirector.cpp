@@ -3,9 +3,8 @@
 
 LE::GOGameDirector::GOGameDirector()
 {
-	_CurrentTurn = 0;
-	_CurrentState = GameState::PLAYER_TURN;
-	_Enemies.clear();
+	ResetGame();
+	
 }
 
 bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
@@ -188,3 +187,15 @@ void LE::GOGameDirector::CheckCollisions()
 		return;
 	}
 }
+
+void LE::GOGameDirector::ResetGame()
+{
+	_CurrentTurn = 0;
+	_CurrentState = GameState::PLAYER_TURN;
+	_Enemies.clear();
+	_MaxTurns = 100;
+	_Initialized = false;
+	_Player = nullptr;
+	_Map = nullptr;
+}
+

@@ -47,6 +47,51 @@ vector<string> GetLevelFiles() {
     return levelFiles;
 }
 
+string selectedLevelFile = "";
+
+// Fonction pour nettoyer la scène de jeu
+void CleanupGameScene(shared_ptr<LE::Engine> engine) {
+    auto gameplayRoot = engine->FindScene("GamePlayScene");
+    if (gameplayRoot) {
+        // Décharger tous les objets
+        gameplayRoot->Unload();
+
+        // Supprimer tous les composants
+        auto components = gameplayRoot->GetComponents();
+        for (auto& component : components) {
+            gameplayRoot->RemoveGameObject2D(component);
+        }
+    }
+}
+
+void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
+    CleanupGameScene(engine);
+
+    auto gameplayRoot = engine->FindScene("GamePlayScene");
+    if (!gameplayRoot) return;
+
+    string levelPath = "../level/" + levelFile;
+    auto map = gameplayRoot->AddNew<LE::GOMap>(levelPath, levelFile);
+
+    auto cam = gameplayRoot->AddNew<LE::GOCamera3D>();
+    cam->SetMap(map);
+
+    auto gameDirector = gameplayRoot->AddNew<LE::GOGameDirector>();
+    gameDirector->SetMap(map);
+
+    cam->SetTargetPlayer(map->GetPlayer());
+
+    gameplayRoot->AddGameObject2D(gameDirector);
+
+    gameplayRoot->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
+        DrawGrid(10, 1.f);
+        DrawCoordinateSystem(LE::Zero3, 10.f);
+        });
+
+    engine->SetActiveCamera(cam);
+}
+
+
 int main()
 {
     shared_ptr<LE::Engine> engine = InitLoopEngine3D(1000, 1000, "Game Jam 3D 2025", 60);
@@ -100,26 +145,26 @@ int main()
 
 	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
-    auto root = engine->FindScene("GamePlayScene");
-    auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
-    std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-	cam->SetMap(map);
+ //   auto root = engine->FindScene("GamePlayScene");
+ //   auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
+ //   std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
+	//cam->SetMap(map);
 
 
-    // game director
-    auto gameDirector = root->AddNew<LE::GOGameDirector>();
-	gameDirector->SetMap(map);
+ //   // game director
+ //   auto gameDirector = root->AddNew<LE::GOGameDirector>();
+	//gameDirector->SetMap(map);
 
-    cam->SetTargetPlayer(map->GetPlayer());
+ //   cam->SetTargetPlayer(map->GetPlayer());
 
-	root->AddGameObject2D(gameDirector);
+	//root->AddGameObject2D(gameDirector);
 
 
-    root->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
-        DrawGrid(10, 1.f);
-        DrawCoordinateSystem(LE::Zero3, 10.f);
-        });
-    
+ //   root->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
+ //       DrawGrid(10, 1.f);
+ //       DrawCoordinateSystem(LE::Zero3, 10.f);
+ //       });
+ //   
 
 
     // ====== GAME OVER SCENE ======
@@ -147,27 +192,49 @@ int main()
 		}, "ReturnToMenuButton");
 
 
-
-    engine->SetLoadingCallback([engine, levelSelectRoot, gameplayRoot]
+    engine->SetLoadingCallback([&]
         {
             if (engine->GetCurrentActiveSceneName() == "LevelSelectScene") {
+                auto levelSelectScene = engine->FindScene("LevelSelectScene");
+                if (levelSelectScene) {
+                    auto components = levelSelectScene->GetComponents();
+                    vector<shared_ptr<LE::GameObject>> toRemove;
+
+                    for (auto& component : components) {
+                        if (component->GetName().find("LevelButton_") == 0) {
+                            toRemove.push_back(component);
+                        }
+                    }
+
+                    for (auto& component : toRemove) {
+                        levelSelectScene->RemoveGameObject2D(component);
+                    }
+                }
+
                 vector<string> levelFiles = GetLevelFiles();
 
-
                 if (levelFiles.empty()) {
-                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau pr�sent.", 32)->SetColor(WHITE);
+                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
                 }
                 else {
                     int yPos = 400;
                     for (size_t i = 0; i < levelFiles.size(); i++) {
                         string levelName = levelFiles[i].substr(0, levelFiles[i].find_last_of('.'));
-                        levelSelectRoot->AddNew<LE::GOButton>(400, yPos, 200, 50, levelName, [engine, levelName]() {
-                            engine->SwitchScene("GamePlayScene");
+                        string currentLevelFile = levelFiles[i]; // Capture de la valeur
+
+                        levelSelectRoot->AddNew<LE::GOButton>(400, yPos, 200, 50, levelName,
+                            [engine, currentLevelFile]() {
+                                selectedLevelFile = currentLevelFile;
+                                engine->SwitchScene("GamePlayScene");
                             }, "LevelButton_" + levelName);
                         yPos += 80;
                     }
                 }
             }
+            else if (engine->GetCurrentActiveSceneName() == "GamePlayScene" && !selectedLevelFile.empty()) {
+                InitializeNewGame(engine, selectedLevelFile);
+            }
+        
     });
 
     engine->SetDraw3DCallback(
@@ -180,18 +247,18 @@ int main()
     engine->SetLateUpdateCallback(
         [&]
         {
-            if (engine->GetCurrentActiveSceneName() == "GamePlayScene")
+            if (engine->GetCurrentActiveSceneName() != "GamePlayScene")
             {
-                engine->SetActiveCamera(cam);
-            }
-            else {
-				engine->SetActiveCamera(nullptr);
+                engine->SetActiveCamera(nullptr);
             }
         }
     );
 
     engine->SetUnloadingCallback([&]
         {
+            if (engine->GetCurrentActiveSceneName() == "GamePlayScene") {
+                CleanupGameScene(engine);
+            }
         }
     );
 

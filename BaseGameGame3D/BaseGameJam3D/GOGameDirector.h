@@ -34,9 +34,9 @@ namespace LE
 			void ExecuteEnemyLogic();
 			void CheckIfGameOver();
 			void EnnemyTurn();
-			void ResetGame();
 			void CheckCollisions();
 			bool IsWallAtPosition(const Vector3& position);
+			void ResetGame();
 
 			GameState _CurrentState;
 
