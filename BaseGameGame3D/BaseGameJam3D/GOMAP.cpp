@@ -387,11 +387,10 @@ std::shared_ptr<GO3DModel> GOMap::GetTileAt(int x, int z) const
 }
 
 
-// GOMap.cpp
 void GOMap::HighlightMovableTiles() {
     if (!_Player) return;
 
-    // 1. Marquer toutes les cases ennemies en violet
+    // 1. Marquer toutes les cases ennemies en rouge
     for (const auto& enemy : _Enemies) {
         Vector2 gridPos = WorldToGridPosition(enemy->GetPosition3D());
         int ex = static_cast<int>(gridPos.x);
@@ -404,8 +403,22 @@ void GOMap::HighlightMovableTiles() {
 
         // 2. Marquer les zones de laser des éclaireurs
         if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
-            if (eclaireur->_shouldFireLaser) {
+            if (eclaireur->ShouldFireLaser()) {
                 auto laserTiles = eclaireur->GetLaserAffectedTiles();
+                for (const auto& tilePos : laserTiles) {
+                    Vector2 gridPos = WorldToGridPosition(tilePos);
+                    auto tile = GetTileAt(gridPos);
+                    if (tile) {
+                        tile->SetColor(RED);
+                    }
+                }
+            }
+        }
+
+        // 3. Marquer les zones de laser des tourelles (nouveau code)
+        if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
+            if (tourette->ShouldFireLaser()) {
+                auto laserTiles = tourette->GetLaserAffectedTiles();
                 for (const auto& tilePos : laserTiles) {
                     Vector2 gridPos = WorldToGridPosition(tilePos);
                     auto tile = GetTileAt(gridPos);
@@ -417,7 +430,7 @@ void GOMap::HighlightMovableTiles() {
         }
     }
 
-    // 3. Colorier les cases autour du joueur (déplacement possible)
+    // 4. Colorier les cases autour du joueur (déplacement possible)
     Vector2 playerGrid = WorldToGridPosition(_Player->GetPosition3D());
     int px = static_cast<int>(playerGrid.x);
     int pz = static_cast<int>(playerGrid.y);
@@ -450,11 +463,12 @@ void GOMap::HighlightMovableTiles() {
 
         auto tile = GetTileAt(nx, nz);
         if (tile) {
-            // Vérifier si la case est dans une zone de laser
+            // Vérifier si la case est dans une zone de laser (éclaireur ou tourette)
             bool isLaserTile = false;
             for (const auto& enemy : _Enemies) {
+                // Vérification pour les éclaireurs
                 if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
-                    if (eclaireur->ShouldFireLaser()){
+                    if (eclaireur->ShouldFireLaser()) {
                         auto laserTiles = eclaireur->GetLaserAffectedTiles();
                         for (const auto& tilePos : laserTiles) {
                             Vector2 gridPos = WorldToGridPosition(tilePos);
@@ -465,10 +479,23 @@ void GOMap::HighlightMovableTiles() {
                         }
                     }
                 }
+                // Vérification pour les tourelles (nouveau code)
+                if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
+                    if (tourette->ShouldFireLaser()) {
+                        auto laserTiles = tourette->GetLaserAffectedTiles();
+                        for (const auto& tilePos : laserTiles) {
+                            Vector2 gridPos = WorldToGridPosition(tilePos);
+                            if ((int)gridPos.x == nx && (int)gridPos.y == nz) {
+                                isLaserTile = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (isLaserTile) break;
             }
 
             if (isLaserTile && !occupied) {
-                // Case laser + déplacement possible = mauve
                 tile->SetColor(Color{ 128, 0, 128, 255 }); // Mauve
             }
             else if (isLaserTile) {
@@ -486,7 +513,6 @@ void GOMap::HighlightMovableTiles() {
         }
     }
 }
-
 
 void GOMap::ResetTileColors()
 {
