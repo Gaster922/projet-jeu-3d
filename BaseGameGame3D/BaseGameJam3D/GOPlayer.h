@@ -14,6 +14,11 @@ namespace LE
 		void MoveRight();
 		void MoveForward();
 		void MoveBackward();
+		bool IsHitByLaser() const { return _isHitByLaser; }
+		void SetHitByLaser(bool hit) { _isHitByLaser = hit; }
+
+	private:
+		bool _isHitByLaser = false;
 
 		//virtual void PreUpdate() override;
 	};

@@ -169,6 +169,7 @@ bool IsSamePosition(const Vector3& a, const Vector3& b) {
 
 void LE::GOGameDirector::CheckCollisions()
 {
+
 	Vector3 playerPosition = _Player->GetPosition3D();
 	for (const auto& enemy : _Enemies) {
 		Vector3 enemyPosition = enemy->GetPosition3D();
@@ -183,5 +184,10 @@ void LE::GOGameDirector::CheckCollisions()
 			_CurrentState = GameState::GAME_OVER_WIN;
 			return;
 		}
+	}
+
+	if (_Player && _Player->IsHitByLaser()) {  
+		_CurrentState = GameState::GAME_OVER_LOSE;
+		return;
 	}
 }

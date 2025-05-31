@@ -5,7 +5,8 @@
 
 namespace LE
 {
-	class GOCourseur : public GOEnnemi {
+	class GOCourseur : public GOEnnemi 
+	{
 	public:
 		GOCourseur(Vector3 position);
 		Vector3 GetNextPositionFromRotation(const Vector3& currentPos);

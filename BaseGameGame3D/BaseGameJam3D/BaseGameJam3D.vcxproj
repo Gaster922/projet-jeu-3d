@@ -158,6 +158,7 @@
     <ClCompile Include="GOEclaireur.cpp" />
     <ClCompile Include="GOEnnemi.cpp" />
     <ClCompile Include="GOGameDirector.cpp" />
+    <ClCompile Include="GOLaser.cpp" />
     <ClCompile Include="GOMAP.cpp" />
     <ClCompile Include="GOMur.cpp" />
     <ClCompile Include="GOPatrouilleur.cpp" />
@@ -199,6 +200,7 @@
     <ClInclude Include="GOEclaireur.h" />
     <ClInclude Include="GOEnnemi.h" />
     <ClInclude Include="GOGameDirector.h" />
+    <ClInclude Include="GOLaser.h" />
     <ClInclude Include="GOMAP.h" />
     <ClInclude Include="GOMur.h" />
     <ClInclude Include="GOPatrouilleur.h" />

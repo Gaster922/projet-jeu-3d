@@ -135,6 +135,9 @@
     <ClCompile Include="GOTourette.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GOLaser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\LoopEngine\BaseObject.h">
@@ -249,6 +252,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GOTourette.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOLaser.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

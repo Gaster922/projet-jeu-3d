@@ -81,6 +81,7 @@ namespace LE
         void CreateZombieTile(int x, int z);
 
         float GetRandomRotationAngle();
+        float GetRandomPatrouilleurAngle();
 
 		std::shared_ptr<GOPlayer> _Player;
 	    std::vector<std::shared_ptr<GOEnnemi>> _Enemies;
