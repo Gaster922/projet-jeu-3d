@@ -176,3 +176,50 @@ void LE::GOTourette::ExecuteTurn()
         _ShouldFireLaser = true;
     }
 }
+
+std::vector<Vector3> LE::GOTourette::GetLaserAffectedTiles() 
+{
+	std::vector<Vector3> affectedTiles;
+
+	if (!_ShouldFireLaser || !_Map)
+		return affectedTiles;
+
+	Vector3 startPos = GetPosition3D();
+	Vector3 direction = _getDirectionVector();
+	startPos.x += direction.x;
+	startPos.z += direction.z;
+
+	Vector3 currentPos = startPos;
+
+	while (true) {
+		affectedTiles.push_back(currentPos);
+
+		Vector3 nextPos = currentPos;
+		nextPos.x += direction.x;
+		nextPos.z += direction.z;
+
+		if (IsWallAtPosition(nextPos)) {
+			break;
+		}
+
+		bool hitEnemy = false;
+		auto enemies = _Map->GetEnemies();
+		for (const auto& enemy : enemies) {
+			if (enemy.get() != this) {
+				Vector3 enemyPos = enemy->GetPosition3D();
+				if (std::abs(nextPos.x - enemyPos.x) < 0.1f &&
+					std::abs(nextPos.z - enemyPos.z) < 0.1f) {
+					hitEnemy = true;
+					break;
+				}
+			}
+		}
+		if (hitEnemy) break;
+		currentPos = nextPos;
+		if (std::abs(currentPos.x) > 50 || std::abs(currentPos.z) > 50) {
+			break;
+		}
+	}
+
+	return affectedTiles;
+}

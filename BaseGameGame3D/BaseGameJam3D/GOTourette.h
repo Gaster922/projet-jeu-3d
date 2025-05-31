@@ -19,6 +19,8 @@ namespace LE
 		bool _canSeePlayer(float angle);
 		void _fireLaser();
 		void Rotate();
+		std::vector<Vector3> GetLaserAffectedTiles();
+		bool ShouldFireLaser() const { return _ShouldFireLaser; }
 		
 	protected:
 		std::shared_ptr<GOMap> _Map;
