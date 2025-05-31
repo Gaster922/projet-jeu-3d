@@ -391,40 +391,8 @@ void GOMap::HighlightMovableTiles() {
     if (!_Player) return;
 
     for (const auto& enemy : _Enemies) {
-        Vector2 gridPos = WorldToGridPosition(enemy->GetPosition3D());
-        int ex = static_cast<int>(gridPos.x);
-        int ez = static_cast<int>(gridPos.y);
-
-        auto tile = GetTileAt(ex, ez);
-        if (tile) {
-            tile->SetColor(RED);
-        }
-
-        if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
-            if (eclaireur->ShouldFireLaser()) {
-                auto laserTiles = eclaireur->GetLaserAffectedTiles();
-                for (const auto& tilePos : laserTiles) {
-                    Vector2 gridPos = WorldToGridPosition(tilePos);
-                    auto tile = GetTileAt(gridPos);
-                    if (tile) {
-                        tile->SetColor(RED);
-                    }
-                }
-            }
-        }
-
-        if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
-            if (tourette->ShouldFireLaser()) {
-                auto laserTiles = tourette->GetLaserAffectedTiles();
-                for (const auto& tilePos : laserTiles) {
-                    Vector2 gridPos = WorldToGridPosition(tilePos);
-                    auto tile = GetTileAt(gridPos);
-                    if (tile) {
-                        tile->SetColor(RED);
-                    }
-                }
-            }
-        }
+        HighlightEnemyPosition(enemy);
+        HighlightLaserTiles(enemy);
     }
 
     Vector2 playerGrid = WorldToGridPosition(_Player->GetPosition3D());
@@ -432,10 +400,7 @@ void GOMap::HighlightMovableTiles() {
     int pz = static_cast<int>(playerGrid.y);
 
     std::vector<std::pair<int, int>> directions = {
-        { 0, -1 }, // haut
-        { 0, 1 },  // bas
-        { -1, 0 }, // gauche
-        { 1, 0 }   // droite
+        { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 }
     };
 
     for (const auto& dir : directions) {
@@ -444,65 +409,88 @@ void GOMap::HighlightMovableTiles() {
 
         if (nx < 0 || nx >= _width || nz < 0 || nz >= _height)
             continue;
-
         if (_levelData[nz][nx] == '=')
             continue;
 
-        bool occupied = false;
-        for (const auto& enemy : _Enemies) {
-            Vector2 enemyPos = WorldToGridPosition(enemy->GetPosition3D());
-            if ((int)enemyPos.x == nx && (int)enemyPos.y == nz) {
-                occupied = true;
-                break;
-            }
-        }
-
         auto tile = GetTileAt(nx, nz);
-        if (tile) {
-            bool isLaserTile = false;
-            for (const auto& enemy : _Enemies) {
-                if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
-                    if (eclaireur->ShouldFireLaser()) {
-                        auto laserTiles = eclaireur->GetLaserAffectedTiles();
-                        for (const auto& tilePos : laserTiles) {
-                            Vector2 gridPos = WorldToGridPosition(tilePos);
-                            if ((int)gridPos.x == nx && (int)gridPos.y == nz) {
-                                isLaserTile = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
-                    if (tourette->ShouldFireLaser()) {
-                        auto laserTiles = tourette->GetLaserAffectedTiles();
-                        for (const auto& tilePos : laserTiles) {
-                            Vector2 gridPos = WorldToGridPosition(tilePos);
-                            if ((int)gridPos.x == nx && (int)gridPos.y == nz) {
-                                isLaserTile = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (isLaserTile) break;
-            }
+        if (!tile) continue;
 
-            if (isLaserTile && !occupied) {
-                tile->SetColor(Color{ 128, 0, 128, 255 }); 
-            }
-            else if (isLaserTile) {
-                tile->SetColor(RED);
-            }
-            else if (occupied) {
-                tile->SetColor(Color{ 128, 0, 255, 255 }); 
-            }
-            else {
-                // Case libre = bleu
-                tile->SetColor(BLUE);
+        bool laser = IsLaserTile(nx, nz);
+        bool occupied = IsOccupied(nx, nz);
+
+        if (laser && !occupied) tile->SetColor({ 128, 0, 128, 255 });
+        else if (laser)          tile->SetColor(RED);
+        else if (occupied)       tile->SetColor({ 128, 0, 255, 255 });
+        else                     tile->SetColor(BLUE);
+    }
+}
+
+void GOMap::HighlightEnemyPosition(const std::shared_ptr<GO3DModel>& enemy) {
+    Vector2 gridPos = WorldToGridPosition(enemy->GetPosition3D());
+    int x = static_cast<int>(gridPos.x);
+    int z = static_cast<int>(gridPos.y);
+    auto tile = GetTileAt(x, z);
+    if (tile) tile->SetColor(RED);
+}
+
+void GOMap::HighlightLaserTiles(const std::shared_ptr<GO3DModel>& enemy) {
+    if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
+        if (eclaireur->ShouldFireLaser()) {
+            for (const auto& tilePos : eclaireur->GetLaserAffectedTiles()) {
+                Vector2 gridPos = WorldToGridPosition(tilePos);
+                int x = static_cast<int>(gridPos.x);
+                int z = static_cast<int>(gridPos.y);
+                auto tile = GetTileAt(x, z);
+                if (tile) tile->SetColor(RED);
             }
         }
     }
+
+    if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
+        if (tourette->ShouldFireLaser()) {
+            for (const auto& tilePos : tourette->GetLaserAffectedTiles()) {
+                Vector2 gridPos = WorldToGridPosition(tilePos);
+                int x = static_cast<int>(gridPos.x);
+                int z = static_cast<int>(gridPos.y);
+                auto tile = GetTileAt(x, z);
+                if (tile) tile->SetColor(RED);
+            }
+        }
+    }
+}
+
+bool GOMap::IsLaserTile(int x, int z) {
+    for (const auto& enemy : _Enemies) {
+        if (auto eclaireur = std::dynamic_pointer_cast<GOEclaireur>(enemy)) {
+            if (eclaireur->ShouldFireLaser()) {
+                for (const auto& tilePos : eclaireur->GetLaserAffectedTiles()) {
+                    Vector2 gridPos = WorldToGridPosition(tilePos);
+                    if ((int)gridPos.x == x && (int)gridPos.y == z)
+                        return true;
+                }
+            }
+        }
+
+        if (auto tourette = std::dynamic_pointer_cast<GOTourette>(enemy)) {
+            if (tourette->ShouldFireLaser()) {
+                for (const auto& tilePos : tourette->GetLaserAffectedTiles()) {
+                    Vector2 gridPos = WorldToGridPosition(tilePos);
+                    if ((int)gridPos.x == x && (int)gridPos.y == z)
+                        return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool GOMap::IsOccupied(int x, int z) {
+    for (const auto& enemy : _Enemies) {
+        Vector2 pos = WorldToGridPosition(enemy->GetPosition3D());
+        if ((int)pos.x == x && (int)pos.y == z)
+            return true;
+    }
+    return false;
 }
 
 void GOMap::ResetTileColors()
