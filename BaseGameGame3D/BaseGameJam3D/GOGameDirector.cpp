@@ -79,9 +79,6 @@ void LE::GOGameDirector::HandlePlayerInput()
 
 	if (shouldMove) {
 		EndTurn();
-		std::cout << _Player->GetPosition3D().x;
-		std::cout << " " << _Player->GetPosition3D().y;
-		std::cout << " " << _Player->GetPosition3D().z << std::endl;
 	}
 }
 
