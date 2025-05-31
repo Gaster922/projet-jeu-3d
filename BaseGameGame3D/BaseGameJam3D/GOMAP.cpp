@@ -154,9 +154,12 @@ void GOMap::Create3DLevel()
                 CreateFloorTile(x, z);
                 break;
                 
-            case '+': 
+            case '+':
+                CreateTouretteTile(x, z, false);
+                CreateFloorTile(x, z);
+                break;
             case '-': 
-                CreateTouretteTile(x, z);
+                CreateTouretteTile(x, z, true);
                 CreateFloorTile(x, z);
                 break;
                 
@@ -291,10 +294,10 @@ void GOMap::CreateEclaireurTile(int x, int z)
     _Enemies.push_back(eclaireur);
 }
 
-void GOMap::CreateTouretteTile(int x, int z)
+void GOMap::CreateTouretteTile(int x, int z, bool turnClockWise)
 {
     std::string name = "Tourette_" + std::to_string(x) + "_" + std::to_string(z);
-    auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z));
+    auto tourette = AddNew<GOTourette>(GridToWorldPosition(x, z), turnClockWise);
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     tourette->SetPosition3D(pos);
@@ -303,6 +306,8 @@ void GOMap::CreateTouretteTile(int x, int z)
     tourette->SetRotationAxis({ 0.0f, 120.0f, 0.0f });
    // _tileMap[name] = tourette;
     _Enemies.push_back(tourette);
+
+	tourette->SetMap(std::dynamic_pointer_cast<GOMap>(shared_from_this()));
 }
 
 void GOMap::CreateZombieTile(int x, int z)

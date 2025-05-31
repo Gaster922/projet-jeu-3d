@@ -77,7 +77,7 @@ namespace LE
         void CreateCourseurTile(int x, int z);    
         void CreatePatrouilleurTile(int x, int z); 
         void CreateEclaireurTile(int x, int z);    
-        void CreateTouretteTile(int x, int z);
+        void CreateTouretteTile(int x, int z, bool turnClockWise);
         void CreateZombieTile(int x, int z);
 
         float GetRandomRotationAngle();
