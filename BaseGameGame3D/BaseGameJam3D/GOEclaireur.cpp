@@ -144,8 +144,9 @@ void LE::GOEclaireur::_fireLaser()
         auto player = _Map->GetPlayer();
         if (player) {
             Vector3 playerPos = player->GetPosition3D();
-            if (std::abs(nextPos.x - playerPos.x) < 0.1f &&
-                std::abs(nextPos.z - playerPos.z) < 0.1f) {
+            if (std::abs(nextPos.x - playerPos.x) < 0.5f &&
+                std::abs(nextPos.z - playerPos.z) < 0.5f) {
+                player->SetHitByLaser(true);
                 LOG("Le joueur a été touché par le laser de l'éclaireur!", TLevel::eWARNING);
                 break;
             }
