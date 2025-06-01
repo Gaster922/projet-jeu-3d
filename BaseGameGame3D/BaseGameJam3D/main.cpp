@@ -220,12 +220,14 @@ int main()
                 InitializeNewGame(engine, selectedLevelFile);
             }
             else if (engine->GetCurrentActiveSceneName() == "GameOverScene") {
-                auto gameOverScene = engine->FindScene("GameOverScene");
-                if (gameOverScene) {
+				auto gameOverScene = engine->FindScene("GameOverScene");
+				if (gameOverScene) {
                     std::vector<std::shared_ptr<LE::GameObject>> toRemove;
                     auto components = gameOverScene->GetComponents();
                     for (auto& component : components) {
-                        if (component->GetName() == "ResultEmojiText" || component->GetName() == "ResultMessageText") {
+                        if (component->GetName() == "ResultEmojiText" || 
+                            component->GetName() == "ResultMessageText" ||
+                            component->GetName() == "CauseOfDeathText") {
                             toRemove.push_back(component);
                         }
                     }
@@ -233,24 +235,34 @@ int main()
                         gameOverScene->RemoveGameObject2D(component);
                     }
 
-                    const char* emoji_text_str = LE::GOGameDirector::_LastGameWon ? ":-)" : ":-(";
-                    auto emoji = gameOverScene->AddNew<LE::GOText>(480, 150, emoji_text_str, 48);
-                    if (emoji) {
-                        emoji->SetName("ResultEmojiText");
-                        emoji->SetColor(WHITE);
-                    }
+					const char* emoji_text_str = LE::GOGameDirector::_LastGameWon ? ":-)" : ":-(";
+					auto emoji = gameOverScene->AddNew<LE::GOText>(480, 150, emoji_text_str, 48);
+					if (emoji) {
+						emoji->SetName("ResultEmojiText");
+						emoji->SetColor(WHITE);
+					}
 
-                    std::string message_str = LE::GOGameDirector::_LastGameWon
-                        ? TextFormat("Gagne au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns)
-                        : TextFormat("Mort au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns);
-                    auto mainText = gameOverScene->AddNew<LE::GOText>(380, 250, message_str.c_str(), 28);
-                    if (mainText) {
-                        mainText->SetName("ResultMessageText");
-                        mainText->SetColor(WHITE);
-                    }
-                }
-            }
-        });
+					std::string message_str = LE::GOGameDirector::_LastGameWon
+						? TextFormat("Gagne au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns)
+						: TextFormat("Mort au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns);
+					auto mainText = gameOverScene->AddNew<LE::GOText>(380, 250, message_str.c_str(), 28);
+					if (mainText) {
+						mainText->SetName("ResultMessageText");
+						mainText->SetColor(WHITE);
+					}
+
+					if (!LE::GOGameDirector::_LastGameWon && !LE::GOGameDirector::_LastCauseOfDeath.empty()) {
+						std::string causeOfDeathMsg = "Cause du deces: " + LE::GOGameDirector::_LastCauseOfDeath;
+						auto causeText = gameOverScene->AddNew<LE::GOText>(380, 300, causeOfDeathMsg.c_str(), 24);
+						if (causeText) {
+							causeText->SetName("CauseOfDeathText");
+							causeText->SetColor(WHITE);
+						}
+					}
+				}
+			}
+        
+    });
 
     engine->SetDraw3DCallback(
         [&]

@@ -4,6 +4,7 @@
 bool LE::GOGameDirector::_LastGameWon = false;
 int LE::GOGameDirector::_LastTurnCount = 0;
 int LE::GOGameDirector::_LastMaxTurns = 0;
+std::string LE::GOGameDirector::_LastCauseOfDeath = "";
 
 LE::GOGameDirector::GOGameDirector()
 {
@@ -95,6 +96,7 @@ void LE::GOGameDirector::EndTurn()
 	_CurrentTurn++;
 	if (_CurrentTurn >= _MaxTurns)
 	{
+		_LastCauseOfDeath = "Hors de Tours";
 		_CurrentState = GameState::GAME_OVER_LOSE;
 	}
 	else
@@ -142,37 +144,37 @@ void LE::GOGameDirector::CheckIfGameOver()
 		_LastGameWon = false;
 		_LastTurnCount = _CurrentTurn;
 		_LastMaxTurns = _MaxTurns;
+		if (_LastCauseOfDeath.empty()) {
+			_LastCauseOfDeath = "Inconnu";
+		}
 
 		SendCommand([](LE::Engine& engine) {
 			engine.SwitchScene("GameOverScene");
-			});
+		});
 	}
 	else if (_CurrentState == GameState::GAME_OVER_WIN)
 	{
 		_LastGameWon = true;
 		_LastTurnCount = _CurrentTurn;
 		_LastMaxTurns = _MaxTurns;
+		_LastCauseOfDeath = "";
 
 		SendCommand([](LE::Engine& engine) {
 			engine.SwitchScene("GameOverScene");
-			});
+		});
 	}
 }
 
 void LE::GOGameDirector::EnnemyTurn()
 {
-	
 		for (auto& enemy : _Enemies) {
 			if (enemy) {
 				enemy->ExecuteTurn();
 			}
 		}
-
-		
 		CheckCollisions();
 
 		_CurrentState = GameState::PLAYER_TURN;
-	
 }
 
 bool IsSamePosition(const Vector3& a, const Vector3& b) {
@@ -186,6 +188,7 @@ void LE::GOGameDirector::CheckCollisions()
 	for (const auto& enemy : _Enemies) {
 		Vector3 enemyPosition = enemy->GetPosition3D();
 		if (IsSamePosition(playerPosition, enemyPosition)) {
+			_LastCauseOfDeath = enemy->GetName();
 			_CurrentState = GameState::GAME_OVER_LOSE;
 			return;
 		}
@@ -199,6 +202,7 @@ void LE::GOGameDirector::CheckCollisions()
 	}
 
 	if (_Player && _Player->IsHitByLaser()) {  
+		_LastCauseOfDeath = "Laser";
 		_CurrentState = GameState::GAME_OVER_LOSE;
 		return;
 	}
