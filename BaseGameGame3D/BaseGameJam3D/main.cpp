@@ -73,6 +73,14 @@ void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
     string levelPath = "../level/" + levelFile;
     auto map = gameplayRoot->AddNew<LE::GOMap>(levelPath, levelFile);
 
+    auto background = gameplayRoot->AddNew<LE::GOBackground>(
+        "../common/resources/space.png", "gameBG"
+    );
+    background->SetScale(1.0f);
+    background->SetPosition({ 500.f, 500.f });
+    background->SetCollisionBox({ 1000.f, 1000.f });
+
+
     auto cam = gameplayRoot->AddNew<LE::GOCamera3D>();
     cam->SetMap(map);
 
@@ -94,7 +102,7 @@ void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
 
 int main()
 {
-    shared_ptr<LE::Engine> engine = InitLoopEngine3D(1000, 1000, "Game Jam 3D 2025", 60);
+    shared_ptr<LE::Engine> engine = InitLoopEngine3D(1200, 1000, "Game Jam 3D 2025", 60);
     //auto root = engine->FindScene("TestScene");
 
     auto menuRoot = make_shared<LE::GOComposite>("MenuScene");
@@ -111,30 +119,31 @@ int main()
 
     menuRoot->AddNew<LE::GOBackground>("res/menu_background.png", "MenuBackground");
 
-    menuRoot->AddNew<LE::GOText>(350, 200, "VOTRE TITRE", 48)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(420, 250, "Game jam 3D 2025", 24)->SetColor(WHITE);
+
+    menuRoot->AddNew<LE::GOText>(430, 200, "VOTRE TITRE", 48)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(520, 250, "Game jam 3D 2025", 24)->SetColor(WHITE);
 
 
-    menuRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Choisir niveau", [engine]() {
+    menuRoot->AddNew<LE::GOButton>(500, 400, 200, 50, "Choisir niveau", [engine]() {
         engine->SwitchScene("LevelSelectScene");
         }, "SelectLevelButton");
 
-    menuRoot->AddNew<LE::GOButton>(400, 480, 200, 50, "Quitter", []() {
+    menuRoot->AddNew<LE::GOButton>(500, 480, 200, 50, "Quitter", []() {
         CloseWindow();
         }, "QuitButton");
 
-    menuRoot->AddNew<LE::GOText>(400, 640, "Par :", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 680, "Arslan Khaoua", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 710, "Nathan Sunol-Leroux", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 740, "Alexis Dupiot", 20)->SetColor(WHITE);
-    menuRoot->AddNew<LE::GOText>(400, 780, "Mathis Leclerc", 20)->SetColor(PURPLE);
+    menuRoot->AddNew<LE::GOText>(500, 640, "Par :", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(500, 680, "Arslan Khaoua", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(500, 710, "Nathan Sunol-Leroux", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(500, 740, "Alexis Dupiot", 20)->SetColor(WHITE);
+    menuRoot->AddNew<LE::GOText>(500, 780, "Mathis Leclerc", 20)->SetColor(PURPLE);
 
 	// ====== LEVEL SELECT SCENE ======
     
 	levelSelectRoot->AddNew<LE::GOBackground>("res/level_background.png", "LevelSelectBackground");
-	levelSelectRoot->AddNew<LE::GOText>(350, 200, "Choisir un niveau", 36)->SetColor(WHITE);
+	levelSelectRoot->AddNew<LE::GOText>(470, 200, "Choisir un niveau", 36)->SetColor(WHITE);
 
-    levelSelectRoot->AddNew<LE::GOButton>(400, 800, 200, 50, "Retour", [engine]() {
+    levelSelectRoot->AddNew<LE::GOButton>(500, 800, 200, 50, "Retour", [engine]() {
         engine->SwitchScene("MenuScene");
         }, "ReturnToMenuButton");
 
@@ -171,8 +180,8 @@ int main()
 
 	gameOverRoot->AddNew<LE::GOBackground>("res/game_over_background.png", "GameOverBackground");
 
-	gameOverRoot->AddNew<LE::GOText>(350, 200, "GAME OVER", 48)->SetColor(WHITE);
-	gameOverRoot->AddNew<LE::GOText>(350, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
+	gameOverRoot->AddNew<LE::GOText>(450, 200, "GAME OVER", 48)->SetColor(WHITE);
+	gameOverRoot->AddNew<LE::GOText>(480, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
     /*
 	auto emoji = gameOverRoot->AddNew<LE::GOText>(480, 150, lastGameOverInfo.victory ? ":-)" : ":-(", 48);
     emoji->SetColor(WHITE);
@@ -185,7 +194,7 @@ int main()
     mainText->SetColor(WHITE);
     */
 
-    gameOverRoot->AddNew<LE::GOButton>(400, 400, 200, 50, "Retour", [engine]() {
+    gameOverRoot->AddNew<LE::GOButton>(500, 400, 200, 50, "Retour", [engine]() {
 		engine->SwitchScene("MenuScene");
 
 
@@ -214,7 +223,7 @@ int main()
                 vector<string> levelFiles = GetLevelFiles();
 
                 if (levelFiles.empty()) {
-                    levelSelectRoot->AddNew<LE::GOText>(350, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
+                    levelSelectRoot->AddNew<LE::GOText>(480, 400, "Aucun niveau présent.", 32)->SetColor(WHITE);
                 }
                 else {
                     int yPos = 400;
@@ -222,7 +231,7 @@ int main()
                         string levelName = levelFiles[i].substr(0, levelFiles[i].find_last_of('.'));
                         string currentLevelFile = levelFiles[i]; // Capture de la valeur
 
-                        levelSelectRoot->AddNew<LE::GOButton>(400, yPos, 200, 50, levelName,
+                        levelSelectRoot->AddNew<LE::GOButton>(500, yPos, 200, 50, levelName,
                             [engine, currentLevelFile]() {
                                 selectedLevelFile = currentLevelFile;
                                 engine->SwitchScene("GamePlayScene");
