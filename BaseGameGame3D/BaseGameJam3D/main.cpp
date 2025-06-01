@@ -127,7 +127,7 @@ int main()
     menuRoot->AddNew<LE::GOText>(400, 680, "Arslan Khaoua", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(400, 710, "Nathan Sunol-Leroux", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(400, 740, "Alexis Dupiot", 20)->SetColor(WHITE);
-
+    menuRoot->AddNew<LE::GOText>(400, 780, "Mathis Leclerc", 20)->SetColor(PURPLE);
 
 	// ====== LEVEL SELECT SCENE ======
     
