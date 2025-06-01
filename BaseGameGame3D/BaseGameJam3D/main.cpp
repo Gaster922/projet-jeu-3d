@@ -16,7 +16,9 @@
 #include "LoopEngine/GameObject/GOText.h"
 #include "LoopEngine/GameObject/GO3DRenderer.h"
 #include "LoopEngine/GameObject/GOCamera3D.h"
+#include "LoopEngine/GameObject/GOSimpleTexture.h"
 #include "GOGameDirector.h"
+
 
 
 using namespace std;
@@ -74,7 +76,7 @@ void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
     auto map = gameplayRoot->AddNew<LE::GOMap>(levelPath, levelFile);
 
     auto background = gameplayRoot->AddNew<LE::GOBackground>(
-        "../common/resources/space.png", "gameBG"
+        "../common/resources/space.png", "game"
     );
     background->SetScale(1.0f);
     background->SetPosition({ 500.f, 500.f });
@@ -117,8 +119,15 @@ int main()
 
     // ====== MENU SCENE ======
 
-    menuRoot->AddNew<LE::GOBackground>("res/menu_background.png", "MenuBackground");
+    //menuRoot->AddNew<LE::GOBackground>("res/menu_background.png", "MenuBackground");
 
+    //shared_ptr<LE::GOSimpleTexture> backgroundGameOver = make_shared<LE::GOSimpleTexture>("chemin/vers/votre/image.png", "backgroundImageGameOver");
+
+    auto backgroundmenu = menuRoot->AddNew<LE::GOSimpleTexture>("../common/resources/GCg7ZVoW4AA5SQ9.png", "backgroundImageMenu");
+
+    backgroundmenu->SetScale(1.0f);
+    backgroundmenu->SetPosition({600.f, 500.f});
+    backgroundmenu->SetCollisionBox({ 1200.f, 1000.f });
 
     menuRoot->AddNew<LE::GOText>(430, 200, "VOTRE TITRE", 48)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(520, 250, "Game jam 3D 2025", 24)->SetColor(WHITE);
@@ -146,6 +155,12 @@ int main()
     levelSelectRoot->AddNew<LE::GOButton>(500, 800, 200, 50, "Retour", [engine]() {
         engine->SwitchScene("MenuScene");
         }, "ReturnToMenuButton");
+
+    auto backgroundlevelSelect = levelSelectRoot->AddNew<LE::GOSimpleTexture>("../common/resources/IMG_1421.png", "backgroundImagelevelSelect");
+
+    backgroundlevelSelect->SetScale(1.0f);
+    backgroundlevelSelect->SetPosition({ 600.f, 500.f });
+    backgroundlevelSelect->SetCollisionBox({ 1200.f, 1000.f });
 
 
     // ====== GAME SCENE ======
@@ -178,7 +193,11 @@ int main()
 
     // ====== GAME OVER SCENE ======
 
-	gameOverRoot->AddNew<LE::GOBackground>("res/game_over_background.png", "GameOverBackground");
+    auto backgroundgameOver = gameOverRoot->AddNew<LE::GOSimpleTexture>("../common/resources/GG8p1lZbcAAjJjw.png", "backgroundImageGameOver");
+
+    backgroundgameOver->SetScale(1.0f);
+    backgroundgameOver->SetPosition({ 600.f, 500.f });
+    backgroundgameOver->SetCollisionBox({ 1200.f, 1000.f });
 
 	gameOverRoot->AddNew<LE::GOText>(450, 200, "GAME OVER", 48)->SetColor(WHITE);
 	gameOverRoot->AddNew<LE::GOText>(480, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
