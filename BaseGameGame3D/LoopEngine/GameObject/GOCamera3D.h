@@ -17,7 +17,7 @@ namespace LE
 			shared_ptr<GOPlayer> _TargetPlayer = nullptr;
 			bool _PlayerLinked = false;
 			shared_ptr<GOMap> _Map = nullptr;
-			Vector3 _Offset = { 15.f, 15.f, -8.f };
+			Vector3 _Offset = { 12.f, 15.f, -8.f };
 
 		protected:
 			Camera3D _Camera;
