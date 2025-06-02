@@ -217,7 +217,7 @@ void GOMap::CreateStartTile(int x, int z)
     std::string name = "Start_" + std::to_string(x) + "_" + std::to_string(z);
     auto start = AddNew<GOCaseDepart>(GridToWorldPosition(x, z));
     start->SetPosition3D(GridToWorldPosition(x, z));
-    start->SetScale({ 1.0f, 1.0f, 1.0f });
+    start->SetScale({ 0.4f, 1.f, 0.4f });
     start->SetName(name);
     _tileMap[name] = start;
 }

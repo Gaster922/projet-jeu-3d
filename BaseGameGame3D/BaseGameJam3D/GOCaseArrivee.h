@@ -6,7 +6,7 @@ using namespace std;
 
 namespace LE
 {
-	class GOCaseArrivee : public GOPlancher {
+	class GOCaseArrivee : public GO3DModel {
 	public:
 
 		GOCaseArrivee(Vector3 position);

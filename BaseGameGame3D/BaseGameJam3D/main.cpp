@@ -79,8 +79,8 @@ void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
         "../common/resources/space.png", "game"
     );
     background->SetScale(1.0f);
-    background->SetPosition({ 500.f, 500.f });
-    background->SetCollisionBox({ 1000.f, 1000.f });
+    background->SetPosition({ 600.f, 500.f });
+    background->SetCollisionBox({ 1200.f, 1000.f });
 
 
     auto cam = gameplayRoot->AddNew<LE::GOCamera3D>();
