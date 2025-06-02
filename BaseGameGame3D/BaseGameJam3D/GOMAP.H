@@ -82,6 +82,10 @@ namespace LE
 
         float GetRandomRotationAngle();
         float GetRandomPatrouilleurAngle();
+        void HighlightEnemyPosition(const std::shared_ptr<GO3DModel>& enemy);
+        void HighlightLaserTiles(const std::shared_ptr<GO3DModel>& enemy);
+        bool IsLaserTile(int x, int z);
+        bool IsOccupied(int x, int z);
 
 		std::shared_ptr<GOPlayer> _Player;
 	    std::vector<std::shared_ptr<GOEnnemi>> _Enemies;

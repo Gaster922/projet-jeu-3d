@@ -3,13 +3,11 @@
 LE::GOCaseArrivee::GOCaseArrivee(Vector3 position)
 	: GOPlancher(position)
 {
-	SetColor(BLUE);
-	SetRotationAxis({ 1.f, 0.f, 0.f });
-	// TODO changer aussi son modele
+	SetColor(RED); // NOT SHOWING
+	SetRotationAxis({ 0.f, 1.f, 0.f });
 }
 
 void LE::GOCaseArrivee::PreUpdate()
 {
-	//Get delta time and update rotation angle
-	SetRotationAngle(15.f);
+	SetRotationAngle(GetRotationAngle() + 1);
 }
