@@ -7,7 +7,7 @@
 LE::GOCamera3D::GOCamera3D()
 	:GOComposite("Main camera")
 {
-	_Camera.position = { 5.0f, 10.0f, -10.0f };
+	_Camera.position = { 5.0f, 20.0f, -20.0f };
 	_Camera.target = { 0.0f, 0.0f, 0.0f };
 	_Camera.up = { 0.0f, 1.0f, 0.0f };
 	_Camera.fovy = 45.0f;

@@ -4,6 +4,7 @@
 #include "GOPlayer.h"
 #include "GOEnnemi.h"
 #include "GOMap.h"
+#include <string>
 
 
 using namespace std;
@@ -19,6 +20,11 @@ namespace LE
 				GAME_OVER_WIN,
 				GAME_OVER_LOSE
 			};
+
+			static bool _LastGameWon;
+			static int _LastTurnCount;
+			static int _LastMaxTurns;
+			static std::string _LastCauseOfDeath;
 
 			GOGameDirector();
 
@@ -40,9 +46,10 @@ namespace LE
 
 			GameState _CurrentState;
 
-			int _CurrentTurn = 0;
+			int _CurrentTurn = 1;
 			int _MaxTurns = 100;
 			bool _Initialized = false;
+			Texture2D _TileBarTexture;
 
 			std::shared_ptr<GOPlayer> _Player;
 			std::vector<shared_ptr<GOEnnemi>> _Enemies;

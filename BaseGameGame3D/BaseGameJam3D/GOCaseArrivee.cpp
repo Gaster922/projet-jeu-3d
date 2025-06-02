@@ -6,8 +6,11 @@ LE::GOCaseArrivee::GOCaseArrivee(Vector3 position)
 	SetPosition3D(position);
 	SetColor(BLUE);
 	SetName("CaseArrivee");
+
 }
 
 void LE::GOCaseArrivee::PreUpdate()
 {
+	float currentAngle = GetRotationAngle();
+	SetRotationAngle(currentAngle + 15.f * GetFrameTime());
 }

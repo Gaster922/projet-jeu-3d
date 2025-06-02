@@ -196,7 +196,7 @@ void GOMap::CreateWallTile(int x, int z)
     Vector3 pos = GridToWorldPosition(x, z);
     pos.y += 0.1f;
     wall->SetPosition3D(pos);
-    wall->SetScale({ 1.f, 1.0f, 1.0f });
+    wall->SetScale({ 1.f, 0.5f, 1.f });
     wall->SetName(name);
     _tileMap[name] = wall; // Enregistrement dans la map
 

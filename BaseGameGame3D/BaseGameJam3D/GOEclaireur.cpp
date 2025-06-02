@@ -112,27 +112,22 @@ void LE::GOEclaireur::_fireLaser()
 
     Vector3 startPos = GetPosition3D();
     Vector3 direction = _getDirectionVector();
-    startPos.x += direction.x;
-    startPos.z += direction.z;
+    Vector3 currentPos = startPos;
+    currentPos.x += direction.x;
+    currentPos.z += direction.z;
 
-    Vector3 endPos = startPos;
+    Vector3 endPos = currentPos;
 
     while (true) {
-        Vector3 nextPos = endPos;
-        nextPos.x += direction.x;
-        nextPos.z += direction.z;
-
-        if (IsWallAtPosition(nextPos)) {
-            break;
-        }
+        if (IsWallAtPosition(currentPos)) break;
 
         bool hitEnemy = false;
         auto enemies = _Map->GetEnemies();
         for (const auto& enemy : enemies) {
             if (enemy.get() != this) {
                 Vector3 enemyPos = enemy->GetPosition3D();
-                if (std::abs(nextPos.x - enemyPos.x) < 0.1f &&
-                    std::abs(nextPos.z - enemyPos.z) < 0.1f) {
+                if (std::abs(currentPos.x - enemyPos.x) < 0.1f &&
+                    std::abs(currentPos.z - enemyPos.z) < 0.1f) {
                     hitEnemy = true;
                     break;
                 }
@@ -144,17 +139,20 @@ void LE::GOEclaireur::_fireLaser()
         auto player = _Map->GetPlayer();
         if (player) {
             Vector3 playerPos = player->GetPosition3D();
-            if (std::abs(nextPos.x - playerPos.x) < 0.5f &&
-                std::abs(nextPos.z - playerPos.z) < 0.5f) {
+            if (std::abs(currentPos.x - playerPos.x) < 0.5f &&
+                std::abs(currentPos.z - playerPos.z) < 0.5f) {
                 player->SetHitByLaser(true);
                 LOG("Le joueur a été touché par le laser de l'éclaireur!", TLevel::eWARNING);
                 break;
             }
         }
 
-        endPos = nextPos;
+        endPos = currentPos;
 
-        if (std::abs(endPos.x) > 50 || std::abs(endPos.z) > 50) {
+        currentPos.x += direction.x;
+        currentPos.z += direction.z;
+
+        if (std::abs(currentPos.x) > 50 || std::abs(currentPos.z) > 50) {
             break;
         }
     }
@@ -171,6 +169,7 @@ void LE::GOEclaireur::_fireLaser()
             });
     }
 }
+
 
 std::vector<Vector3> LE::GOEclaireur::GetLaserAffectedTiles() {
     std::vector<Vector3> affectedTiles;
