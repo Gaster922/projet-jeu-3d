@@ -45,9 +45,9 @@ void LE::GOGameDirector::HandlePlayerInput()
 			break;
 
 		// DEBUG TEMPORAIRE POUR WIN!!!
-		case KEY_L:
+		/*case KEY_L:
 			_CurrentState = GameState::GAME_OVER_WIN;
-			break;
+			break;*/
 
 		case KEY_P:
 			EndTurn();
