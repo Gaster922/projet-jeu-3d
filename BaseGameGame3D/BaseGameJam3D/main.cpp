@@ -25,7 +25,6 @@ using namespace std;
 
 namespace fs = std::filesystem;
 
-//permet de load les fichier lvl
 vector<string> GetLevelFiles() {
     vector<string> levelFiles;
     string levelPath = "../level";
@@ -38,10 +37,8 @@ vector<string> GetLevelFiles() {
         }
     }
 
-    // Sort alphabetically
     std::sort(levelFiles.begin(), levelFiles.end());
 
-    // Limit to first 4
     if (levelFiles.size() > 4) {
         levelFiles.resize(4);
     }
@@ -51,14 +48,11 @@ vector<string> GetLevelFiles() {
 
 string selectedLevelFile = "";
 
-// Fonction pour nettoyer la scène de jeu
 void CleanupGameScene(shared_ptr<LE::Engine> engine) {
     auto gameplayRoot = engine->FindScene("GamePlayScene");
     if (gameplayRoot) {
-        // Décharger tous les objets
         gameplayRoot->Unload();
 
-        // Supprimer tous les composants
         auto components = gameplayRoot->GetComponents();
         for (auto& component : components) {
             gameplayRoot->RemoveGameObject2D(component);
@@ -105,7 +99,6 @@ void InitializeNewGame(shared_ptr<LE::Engine> engine, const string& levelFile) {
 int main()
 {
     shared_ptr<LE::Engine> engine = InitLoopEngine3D(1200, 1000, "Game Jam 3D 2025", 60);
-    //auto root = engine->FindScene("TestScene");
 
     auto menuRoot = make_shared<LE::GOComposite>("MenuScene");
     auto levelSelectRoot = make_shared<LE::GOComposite>("LevelSelectScene");
@@ -118,11 +111,6 @@ int main()
     engine->RegisterScene(gameOverRoot);
 
     // ====== MENU SCENE ======
-
-    //menuRoot->AddNew<LE::GOBackground>("res/menu_background.png", "MenuBackground");
-
-    //shared_ptr<LE::GOSimpleTexture> backgroundGameOver = make_shared<LE::GOSimpleTexture>("chemin/vers/votre/image.png", "backgroundImageGameOver");
-
     auto backgroundmenu = menuRoot->AddNew<LE::GOSimpleTexture>("../common/resources/GCg7ZVoW4AA5SQ9.png", "backgroundImageMenu");
 
     backgroundmenu->SetScale(1.0f);
@@ -153,37 +141,16 @@ int main()
 	levelSelectRoot->AddNew<LE::GOBackground>("res/level_background.png", "LevelSelectBackground");
 	levelSelectRoot->AddNew<LE::GOText>(470, 200, "Choisir un niveau", 36)->SetColor(WHITE);
 
+
+    auto backgroundlevelSelect = levelSelectRoot->AddNew<LE::GOSimpleTexture>("../common/resources/IMG_1421.png", "backgroundImagelevelSelect");
+
     levelSelectRoot->AddNew<LE::GOButton>(500, 800, 200, 50, "Retour", [engine]() {
         engine->SwitchScene("MenuScene");
         }, "ReturnToMenuButton");
 
-    auto backgroundlevelSelect = levelSelectRoot->AddNew<LE::GOSimpleTexture>("../common/resources/IMG_1421.png", "backgroundImagelevelSelect");
-
     backgroundlevelSelect->SetScale(1.0f);
     backgroundlevelSelect->SetPosition({ 600.f, 500.f });
     backgroundlevelSelect->SetCollisionBox({ 1200.f, 1000.f });
-
-
-    // ====== GAME SCENE ======
-
-    /*gameplayRoot->AddNew<LE::GOBackground>("res/game_background.png", "GameBackground");
-
-    gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
-
-    //   auto root = engine->FindScene("GamePlayScene");
-    //   auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
-    //   std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-    //   cam->SetMap(map);
-
-
-    // game director
-    //   auto gameDirector = root->AddNew<LE::GOGameDirector>();
-    //   gameDirector->SetMap(map);
-
-    //   cam->SetTargetPlayer(map->GetPlayer());
-
-    //   root->AddGameObject2D(gameDirector);
-
 
     auto backgroundgameOver = gameOverRoot->AddNew<LE::GOSimpleTexture>("../common/resources/GG8p1lZbcAAjJjw.png", "backgroundImageGameOver");
 
