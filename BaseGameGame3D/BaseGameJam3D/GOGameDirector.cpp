@@ -4,7 +4,8 @@
 LE::GOGameDirector::GOGameDirector()
 {
 	ResetGame();
-	
+	_TileBarTexture = LoadTexture("../common/resources/green.jpg");
+	_CurrentTurn = 1;
 }
 
 bool LE::GOGameDirector::IsWallAtPosition(const Vector3& position)
@@ -106,7 +107,7 @@ void LE::GOGameDirector::PreUpdate()
 			}
 			
 			_MaxTurns = (_Map->_width + _Map->_height) * 2;
-		_Initialized = true;
+			_Initialized = true;
 		}
 	}
 	CheckCollisions();
@@ -120,6 +121,29 @@ void LE::GOGameDirector::PreUpdate()
 void LE::GOGameDirector::Draw2D()
 {
 	DrawText(TextFormat("Tour: %d / %d", _CurrentTurn, _MaxTurns), 10, 10, 20, DARKGRAY);
+
+	// Définition du rectangle de la barre
+	int barX = 10;
+	int barY = 40;
+	int barWidth = 200;
+	int barHeight = 30;
+
+	DrawRectangleLines(barX, barY, barWidth, barHeight, DARKGRAY);
+
+	float ratio = static_cast<float>(_CurrentTurn) / _MaxTurns;
+	int filledWidth = static_cast<int>(barWidth * ratio);
+
+
+	for (int x = 0; x < filledWidth; x += _TileBarTexture.width) {
+		int remainingWidth = filledWidth - x;
+		int drawWidth = (remainingWidth < _TileBarTexture.width) ? remainingWidth : _TileBarTexture.width;
+
+		Rectangle sourceRec = { 0.0f, 0.0f, static_cast<float>(drawWidth), static_cast<float>(_TileBarTexture.height) };
+		Rectangle destRec = { static_cast<float>(barX + x), static_cast<float>(barY), static_cast<float>(drawWidth), static_cast<float>(barHeight) };
+		Vector2 origin = { 0, 0 };
+
+		DrawTexturePro(_TileBarTexture, sourceRec, destRec, origin, 0.0f, WHITE);
+	}
 }
 
 void LE::GOGameDirector::LateUpdate()
