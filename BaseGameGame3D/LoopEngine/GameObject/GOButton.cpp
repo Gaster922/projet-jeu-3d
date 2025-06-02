@@ -1,10 +1,11 @@
 #include "LoopEngine/Logger.h"
 #include "LoopEngine/GameObject/GoButton.h"
+#include "raylib.h"
 
 LE::GOButton::GOButton(int InPositionX, int InPositionY, int InLargeur, int InHauteur, const std::string& InText, std::function<void()> InActionToDo, const std::string& InName)
 	:GOComposite(InName)
-	,_Text(InText)
-	,_ActionToDo(InActionToDo)
+	, _Text(InText)
+	, _ActionToDo(InActionToDo)
 {
 	SetPosition({ (float)InPositionX, (float)InPositionY });
 	SetCollisionBox({ (float)InLargeur, (float)InHauteur });
@@ -17,7 +18,8 @@ LE::GOButton::GOButton(int InPositionX, int InPositionY, int InLargeur, int InHa
 }
 
 LE::GOButton::~GOButton()
-{}
+{
+}
 
 void LE::GOButton::SetColors(const Color& InColorNeutral, const Color& InColorHover, const Color& InColorPressed)
 {
@@ -43,7 +45,16 @@ void LE::GOButton::Draw2D()
 	{
 		activeColor = _ColorPressed;
 	}
-	
-	DrawRectangleRec(GetCollisionAtWorldPosition(), activeColor);
-	DrawText(_Text.c_str(), (int)GetWorldPosition().x, (int)GetWorldPosition().y, 24, BLACK);
+
+	Rectangle buttonRect = GetCollisionAtWorldPosition();
+	DrawRectangleRec(buttonRect, activeColor);
+
+	int fontSize = 24;
+	float textWidth = MeasureText(_Text.c_str(), fontSize);
+	float textHeight = (float)fontSize;
+
+	float textX = buttonRect.x + (buttonRect.width - textWidth) / 2.0f;
+	float textY = buttonRect.y + (buttonRect.height - textHeight) / 2.0f;
+
+	DrawText(_Text.c_str(), (int)textX, (int)textY, fontSize, BLACK);
 }
