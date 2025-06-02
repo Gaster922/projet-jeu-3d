@@ -110,7 +110,7 @@ int main()
     auto menuRoot = make_shared<LE::GOComposite>("MenuScene");
     auto levelSelectRoot = make_shared<LE::GOComposite>("LevelSelectScene");
     auto gameplayRoot = make_shared<LE::GOComposite>("GamePlayScene");
-    auto gameOverRoot = make_shared<LE::GOComposite>("GameOverScene"); 
+    auto gameOverRoot = make_shared<LE::GOComposite>("GameOverScene");
 
     engine->RegisterScene(menuRoot);
     engine->RegisterScene(levelSelectRoot);
@@ -147,6 +147,7 @@ int main()
     menuRoot->AddNew<LE::GOText>(500, 740, "Alexis Dupiot", 20)->SetColor(WHITE);
     menuRoot->AddNew<LE::GOText>(500, 780, "Mathis Leclerc", 20)->SetColor(PURPLE);
 
+
 	// ====== LEVEL SELECT SCENE ======
     
 	levelSelectRoot->AddNew<LE::GOBackground>("res/level_background.png", "LevelSelectBackground");
@@ -165,33 +166,25 @@ int main()
 
     // ====== GAME SCENE ======
 
-	/*gameplayRoot->AddNew<LE::GOBackground>("res/game_background.png", "GameBackground");
+    /*gameplayRoot->AddNew<LE::GOBackground>("res/game_background.png", "GameBackground");
 
-	gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
+    gameplayRoot->AddNew<LE::GOText>(350, 200, "NIVEAU", 48)->SetColor(WHITE);*/
 
- //   auto root = engine->FindScene("GamePlayScene");
- //   auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
- //   std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
-	//cam->SetMap(map);
-
-
- //   // game director
- //   auto gameDirector = root->AddNew<LE::GOGameDirector>();
-	//gameDirector->SetMap(map);
-
- //   cam->SetTargetPlayer(map->GetPlayer());
-
-	//root->AddGameObject2D(gameDirector);
+    //   auto root = engine->FindScene("GamePlayScene");
+    //   auto map = root->AddNew<LE::GOMap>("../level/Level1.lvl", "Level1");
+    //   std::shared_ptr<LE::GOCamera3D> cam = root->AddNew<LE::GOCamera3D>();
+       //cam->SetMap(map);
 
 
- //   root->AddNew<LE::GO3DRenderer>("Coordinate", [](LE::GO3DRenderer& self) {
- //       DrawGrid(10, 1.f);
- //       DrawCoordinateSystem(LE::Zero3, 10.f);
- //       });
- //   
+    //   // game director
+    //   auto gameDirector = root->AddNew<LE::GOGameDirector>();
+       //gameDirector->SetMap(map);
+
+    //   cam->SetTargetPlayer(map->GetPlayer());
+
+       //root->AddGameObject2D(gameDirector);
 
 
-    // ====== GAME OVER SCENE ======
 
     auto backgroundgameOver = gameOverRoot->AddNew<LE::GOSimpleTexture>("../common/resources/GG8p1lZbcAAjJjw.png", "backgroundImageGameOver");
 
@@ -201,24 +194,23 @@ int main()
 
 	gameOverRoot->AddNew<LE::GOText>(450, 200, "GAME OVER", 48)->SetColor(WHITE);
 	gameOverRoot->AddNew<LE::GOText>(480, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
+  
     /*
 	auto emoji = gameOverRoot->AddNew<LE::GOText>(480, 150, lastGameOverInfo.victory ? ":-)" : ":-(", 48);
     emoji->SetColor(WHITE);
 
-    std::string mainMessage = lastGameOverInfo.victory
-        ? TextFormat("Gagné au tour %d/%d", lastGameOverInfo.currentTurn, lastGameOverInfo.maxTurn)
-        : TextFormat("Mort au tour %d/%d", lastGameOverInfo.currentTurn, lastGameOverInfo.maxTurn);
 
-    auto mainText = gameOverRoot->AddNew<LE::GOText>(380, 250, mainMessage, 28);
-    mainText->SetColor(WHITE);
-    */
+       // ====== GAME OVER SCENE ======
+
+    gameOverRoot->AddNew<LE::GOBackground>("res/game_over_background.png", "GameOverBackground");
+
 
     gameOverRoot->AddNew<LE::GOButton>(500, 400, 200, 50, "Retour", [engine]() {
 		engine->SwitchScene("MenuScene");
 
 
-		}, "ReturnToMenuButton");
 
+        }, "ReturnToMenuButton");
 
     engine->SetLoadingCallback([&]
         {
@@ -262,13 +254,55 @@ int main()
             else if (engine->GetCurrentActiveSceneName() == "GamePlayScene" && !selectedLevelFile.empty()) {
                 InitializeNewGame(engine, selectedLevelFile);
             }
+            else if (engine->GetCurrentActiveSceneName() == "GameOverScene") {
+				auto gameOverScene = engine->FindScene("GameOverScene");
+				if (gameOverScene) {
+                    std::vector<std::shared_ptr<LE::GameObject>> toRemove;
+                    auto components = gameOverScene->GetComponents();
+                    for (auto& component : components) {
+                        if (component->GetName() == "ResultEmojiText" || 
+                            component->GetName() == "ResultMessageText" ||
+                            component->GetName() == "CauseOfDeathText") {
+                            toRemove.push_back(component);
+                        }
+                    }
+                    for (auto& component : toRemove) {
+                        gameOverScene->RemoveGameObject2D(component);
+                    }
+
+					const char* emoji_text_str = LE::GOGameDirector::_LastGameWon ? ":-)" : ":-(";
+					auto emoji = gameOverScene->AddNew<LE::GOText>(480, 150, emoji_text_str, 48);
+					if (emoji) {
+						emoji->SetName("ResultEmojiText");
+						emoji->SetColor(WHITE);
+					}
+
+					std::string message_str = LE::GOGameDirector::_LastGameWon
+						? TextFormat("Gagne au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns)
+						: TextFormat("Mort au tour %d/%d", LE::GOGameDirector::_LastTurnCount, LE::GOGameDirector::_LastMaxTurns);
+					auto mainText = gameOverScene->AddNew<LE::GOText>(380, 250, message_str.c_str(), 28);
+					if (mainText) {
+						mainText->SetName("ResultMessageText");
+						mainText->SetColor(WHITE);
+					}
+
+					if (!LE::GOGameDirector::_LastGameWon && !LE::GOGameDirector::_LastCauseOfDeath.empty()) {
+						std::string causeOfDeathMsg = "Cause du deces: " + LE::GOGameDirector::_LastCauseOfDeath;
+						auto causeText = gameOverScene->AddNew<LE::GOText>(380, 300, causeOfDeathMsg.c_str(), 24);
+						if (causeText) {
+							causeText->SetName("CauseOfDeathText");
+							causeText->SetColor(WHITE);
+						}
+					}
+				}
+			}
         
     });
 
     engine->SetDraw3DCallback(
         [&]
         {
-            
+
         }
     );
 
