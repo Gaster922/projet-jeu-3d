@@ -193,11 +193,11 @@ int main()
     backgroundgameOver->SetCollisionBox({ 1200.f, 1000.f });
 
 	gameOverRoot->AddNew<LE::GOText>(450, 200, "GAME OVER", 48)->SetColor(WHITE);
-	gameOverRoot->AddNew<LE::GOText>(480, 300, "Vous avez perdu !", 24)->SetColor(WHITE);
   
     /*
 	auto emoji = gameOverRoot->AddNew<LE::GOText>(480, 150, lastGameOverInfo.victory ? ":-)" : ":-(", 48);
     emoji->SetColor(WHITE);
+    */
 
 
        // ====== GAME OVER SCENE ======
